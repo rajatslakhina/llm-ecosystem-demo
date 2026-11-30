@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and sixteen packages in this
+A single runnable demo that wires together all one hundred and seventeen packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -174,6 +174,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`HealthcheckClaimKit`](https://github.com/rajatslakhina/healthcheck-claim-kit) | Answers say how a container healthcheck behaves: `["CMD", ..., "||", "exit", "1"]` said to run through a shell (the engine execs it; `||` is an argument), Docker said to restart unhealthy containers under `restart: always` (it never does), `$API_TOKEN` in `test:` said to come from the container's `environment:` (compose substitutes it from the shell and `.env`), wrong defaults, a compose override said to drop the image's `HEALTHCHECK` command. Checked against compose and the engine (parity with `docker inspect`, 114 cases) and running containers. |
 | [`ComposeVolumeClaimKit`](https://github.com/rajatslakhina/compose-volume-claim-kit) | Answers explain lost or stale data with the wrong picture of compose volumes: `docker compose down` said to delete named volumes (only `down -v` does), `up --build` said to refresh the `node_modules` volume (compose keeps it, and Docker never copies into a volume that has files), compose said to create a missing `external` volume, `data:/x` read as the project's `data` folder (a bare name is a named volume), a volume's name given without its `<project>_` prefix, relative paths said to resolve from the current directory. Also the volume lines of the answer's own compose file (undeclared volumes, a duplicate target, `/cache:ro`, `external` with `driver`). Checked against `docker compose config` (144 parity cases) and running containers. |
 | [`ComposeSecretClaimKit`](https://github.com/rajatslakhina/compose-secret-claim-kit) | Answers about compose secrets carry Swarm's picture, or an env-var one, into plain `docker compose`: a secret said to become an environment variable (it is a file, `/run/secrets/<name>`), Swarm said to be needed (only `external: true` needs it), `docker compose up` said to read a secret made with `docker secret create` ("unsupported external secret"), secrets said to be encrypted or on a tmpfs, a top-level declaration said to give every service the secret, `mode: 0400` said to lock down a `file:` secret (compose bind-mounts the host file and ignores it), a path compose does not mount it on. Also the secret and config lines of the answer's own compose file. Checked against `config`, `up` and the files inside running containers (132 parity cases). |
+| [`ComposeProfileClaimKit`](https://github.com/rajatslakhina/compose-profile-claim-kit) | Answers about compose `profiles` get three things wrong: `--profile x` said to start only the services in `x` (services without `profiles` start too), a dependency's profile said to come along (compose never enables it, and refuses the command: "depends on undefined service", "no such service"), and two profiles written `--profile a,b` (one profile named `a,b`) or a flag put after `up` ("unknown flag"). `ComposeProfileClaimKit` works out what each command the answer names starts on the conversation's file, by the two stages Compose 2.32.4 uses (load with the enabled profiles, where `--profile` flags replace `COMPOSE_PROFILES`; then let named services enable their own), matched against 70 real `docker compose` runs, and checks five rule pairs and the answer's own file and shell blocks. It says nothing where the Docker docs and 2.32.4 disagree (what plain `down` stops). Blind correct answers: 0 of 40 and 0 of 30 flagged. | Scenario 117 |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -608,7 +609,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and sixteen scenarios, $0.3129165 metered total**. `architecture.svg`
+The current run is **one hundred and seventeen scenarios, $0.3138957 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1264,13 +1265,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and sixteen
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and seventeen
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and sixteen packages together; the output above is a genuine capture,
+  of all one hundred and seventeen packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1281,7 +1282,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and sixteen real packages compose and run," which the sample output
+means "the one hundred and seventeen real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3336,3 +3337,37 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     in the total. The running total after scenario 116 is **$0.3129165 across one hundred and sixteen scenarios**.
     Output: 2133 lines (2107 + 24 scenario lines, the pricing row, the new total row and line, the scenario 114 line;
     the old total row and line went), two runs identical.
+
+117. **`ComposeProfileClaimKit`** adds the hundred-and-seventeenth scenario. Scenario 116 checks what an answer says about
+    compose secrets; this one checks what it says compose `profiles` start. Most wrong answers read `--profile` as a
+    filter ("starts only the `debug` services"; services without `profiles` start too), expect a dependency's profile to
+    come along (compose never enables it), or write two profiles as `--profile a,b`. Compose 2.32.4 turns profiles into
+    containers in two stages: it loads the project with the enabled profiles (`--profile` flags replace
+    `COMPOSE_PROFILES`) and refuses an enabled service whose required dependency is disabled ("depends on undefined
+    service"); then each service named on the command line enables its own profiles, and a dependency still disabled is
+    refused ("no such service"). `ComposeProfileClaimKit` runs every command an answer names through that model, matched
+    against 70 real `docker compose` runs, and checks 10 rules and 7 problems in the answer's own file and shell blocks.
+
+    One route (`compose-profile-host`, $0.85/$3.40 per million tokens, priced explicitly), scripted replies, one
+    `LLMSession` per turn, metered by `TokenMeterKit`, one `ProfileLedger` for the conversation.
+    - The question shows `web` (no profiles), `db` in profile `dev`, and `adminer` in profile `debug` depending on `db`.
+      The answer says `docker compose --profile debug up` starts `adminer`, that `--profile debug` starts only the
+      `debug` services, and that compose enables the profiles of dependencies. `ComposeSecretClaimKit` finds no claim
+      in it; `ComposeProfileClaimKit` says **wrong**, 3 claims (the command is refused: "service "adminer" depends on
+      undefined service "db""; `flagStartsOnlyProfile`; `dependencyProfilesEnabled`).
+    - The rewrite ("`docker compose up` starts `web` and nothing else", "`docker compose --profile debug up` fails",
+      "Run `docker compose --profile dev --profile debug up` to start `adminer`") is **verified**: 4 claims, 4 hold. The
+      scenario then prints what four commands do with the file: `up` starts `web`; `--profile debug up` and
+      `up adminer` are refused; `--profile dev --profile debug up` starts all three.
+    - "How do I turn on both profiles in one command?" gets a shell block with `docker compose --profile dev,debug up`
+      and the sentence that `--profile` takes a comma-separated list: **wrong**, 2 claims (`commaInProfileFlag`,
+      `flagTakesList`). The rewrite repeats the flag and is **verified**, 4 claims.
+    - Ledger: 4 reviews, 13 claims, 5 flagged, 0 repeated.
+
+    Before this scenario was written, the one-note question was checked both ways: the ten Docker and YAML kits already in
+    the demo gave no note to any of the kit's 70 blind correct answers, and 7,804 strings from those kits' tests (and 7,566
+    from ai-chat-app) got no note from this one. The replies are scripted, so the mistakes are planted, not observed. The
+    four turns meter **$0.0009792**, exactly the change in the total. The running total after scenario 117 is
+    **$0.3138957 across one hundred and seventeen scenarios**. Output: 2165 lines (the 2133 recorded for scenario 116 +
+    31 scenario lines + the pricing row; the total line is replaced), two runs identical apart from the TraceKit span
+    timing line (0 ms or 1 ms).
