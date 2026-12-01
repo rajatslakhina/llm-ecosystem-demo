@@ -1,5 +1,5 @@
 {
-  "originHash" : "94cbff88dffa7b041d1828d463b7b9f6dbfb42aec911ed6a3bbe374f1803dfb2",
+  "originHash" : "d2beb0e399cbdd190a87be34a41eb97af49b052eb2d3e43d47cdbcaf85ac3288",
   "pins" : [
     {
       "identity" : "abstention-policy-kit",
@@ -182,6 +182,15 @@
       }
     },
     {
+      "identity" : "compose-depends-on-claim-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rajatslakhina/compose-depends-on-claim-kit.git",
+      "state" : {
+        "revision" : "1cb627810f675274cd4ec01f0cfcd522d3d33fbf",
+        "version" : "1.0.0"
+      }
+    },
+    {
       "identity" : "compose-merge-claim-kit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rajatslakhina/compose-merge-claim-kit.git",
@@ -195,8 +204,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rajatslakhina/compose-profile-claim-kit.git",
       "state" : {
-        "revision" : "645ef0c7afdda1d586d3947f2adfb06caca49937",
-        "version" : "1.0.1"
+        "revision" : "a652b6c900cb55d7513310feba3b0ff4a6c673f2",
+        "version" : "1.0.2"
       }
     },
     {

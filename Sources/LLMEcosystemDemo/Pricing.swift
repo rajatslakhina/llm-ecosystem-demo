@@ -133,7 +133,8 @@ extension EcosystemDemo {
             (.healthcheckHost, ModelPricing(inputPerMillion: 0.85, outputPerMillion: 3.4)),
             (.composeVolumeHost, ModelPricing(inputPerMillion: 0.8, outputPerMillion: 3.2)),
             (.composeSecretHost, ModelPricing(inputPerMillion: 0.8, outputPerMillion: 3.2)),
-            (.composeProfileHost, ModelPricing(inputPerMillion: 0.85, outputPerMillion: 3.4))
+            (.composeProfileHost, ModelPricing(inputPerMillion: 0.85, outputPerMillion: 3.4)),
+            (.composeDependsOnHost, ModelPricing(inputPerMillion: 0.85, outputPerMillion: 3.4))
         ]
     }
 }

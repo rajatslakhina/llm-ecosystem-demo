@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and seventeen packages in this
+A single runnable demo that wires together all one hundred and eighteen packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -175,6 +175,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`ComposeVolumeClaimKit`](https://github.com/rajatslakhina/compose-volume-claim-kit) | Answers explain lost or stale data with the wrong picture of compose volumes: `docker compose down` said to delete named volumes (only `down -v` does), `up --build` said to refresh the `node_modules` volume (compose keeps it, and Docker never copies into a volume that has files), compose said to create a missing `external` volume, `data:/x` read as the project's `data` folder (a bare name is a named volume), a volume's name given without its `<project>_` prefix, relative paths said to resolve from the current directory. Also the volume lines of the answer's own compose file (undeclared volumes, a duplicate target, `/cache:ro`, `external` with `driver`). Checked against `docker compose config` (144 parity cases) and running containers. |
 | [`ComposeSecretClaimKit`](https://github.com/rajatslakhina/compose-secret-claim-kit) | Answers about compose secrets carry Swarm's picture, or an env-var one, into plain `docker compose`: a secret said to become an environment variable (it is a file, `/run/secrets/<name>`), Swarm said to be needed (only `external: true` needs it), `docker compose up` said to read a secret made with `docker secret create` ("unsupported external secret"), secrets said to be encrypted or on a tmpfs, a top-level declaration said to give every service the secret, `mode: 0400` said to lock down a `file:` secret (compose bind-mounts the host file and ignores it), a path compose does not mount it on. Also the secret and config lines of the answer's own compose file. Checked against `config`, `up` and the files inside running containers (132 parity cases). |
 | [`ComposeProfileClaimKit`](https://github.com/rajatslakhina/compose-profile-claim-kit) | Answers about compose `profiles` get three things wrong: `--profile x` said to start only the services in `x` (services without `profiles` start too), a dependency's profile said to come along (compose never enables it, and refuses the command: "depends on undefined service", "no such service"), and two profiles written `--profile a,b` (one profile named `a,b`) or a flag put after `up` ("unknown flag"). `ComposeProfileClaimKit` works out what each command the answer names starts on the conversation's file, by the two stages Compose 2.32.4 uses (load with the enabled profiles, where `--profile` flags replace `COMPOSE_PROFILES`; then let named services enable their own), matched against 70 real `docker compose` runs, and checks five rule pairs and the answer's own file and shell blocks. It says nothing where the Docker docs and 2.32.4 disagree (what plain `down` stops). Blind correct answers: 0 of 40 and 0 of 30 flagged. | Scenario 117 |
+| [`ComposeDependsOnClaimKit`](https://github.com/rajatslakhina/compose-depends-on-claim-kit) | Answers about compose `depends_on` get conditions wrong in specific ways: `restart: true` said to restart the dependent when the dependency crashes (only an explicit Compose operation such as `docker compose restart` counts), a condition said to keep watching after startup (it is checked once), a finished one-shot job said to be skipped next time (every `up` runs it again), a service said to wait for a healthy dependency when its entry only waits for the container to start, and `depends_on` sections compose refuses (`- db:` with a condition in a list, a long-form entry without `condition`, `timeout:` under a dependency). `ComposeDependsOnClaimKit` checks 10 rule pairs, what a service of the conversation's file waits for, `docker compose restart` against `restart: true`, and 9 file problems plus cycles, settled against Compose 2.32.4 (54 config and 20 runtime cases). It says nothing where the docs and 2.32.4 differ (recreating a dependency restarts dependents with or without `restart: true`). Blind correct answers: 0 of 40, 0 of 30 and 0 of 40 flagged. | Scenario 118 |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -609,7 +610,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and seventeen scenarios, $0.3138957 metered total**. `architecture.svg`
+The current run is **one hundred and eighteen scenarios, $0.31547925 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1265,13 +1266,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and seventeen
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and eighteen
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and seventeen packages together; the output above is a genuine capture,
+  of all one hundred and eighteen packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1282,7 +1283,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and seventeen real packages compose and run," which the sample output
+means "the one hundred and eighteen real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3371,3 +3372,37 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     **$0.3138957 across one hundred and seventeen scenarios**. Output: 2165 lines (the 2133 recorded for scenario 116 +
     31 scenario lines + the pricing row; the total line is replaced), two runs identical apart from the TraceKit span
     timing line (0 ms or 1 ms).
+
+118. **`ComposeDependsOnClaimKit`** adds the hundred-and-eighteenth scenario. Scenario 117 checks what an answer says
+    compose `profiles` start; this one checks what it says `depends_on` does. Compose 2.32.4 checks a condition once,
+    before the dependent starts; `service_healthy` and `service_completed_successfully` that fail stop `up` and leave the
+    dependent created but never started (with `required: false` compose only warns); `restart: true` follows
+    `docker compose restart`, not a crash; `stop` and `down` stop dependents first; a finished one-shot job runs again on
+    every `up`; and the long form needs `condition`. `ComposeDependsOnClaimKit` reads 10 rule pairs, what a service of
+    the conversation's file waits for, and the `depends_on` problems compose refuses in the answer's own file.
+
+    One route (`depends-on-host`, $0.85/$3.40 per million tokens, priced explicitly), scripted replies, one
+    `LLMSession` per turn, metered by `TokenMeterKit`, one `DependsOnLedger` for the conversation.
+    - The question shows `web` waiting for a `migrate` job (`service_completed_successfully`) and a healthy `db`
+      (`service_healthy`, `restart: true`), and `worker` with the short form. The answer says `worker` waits until `db`
+      is healthy, that `restart: true` restarts `web` when `db` crashes, and that Compose skips the finished migration
+      on later runs: **wrong**, 4 claims, 3 wrong (the file's `worker` only waits for `db` to start;
+      `restartTrueOnCrash`; `oneShotRunsOnce`), and "`web` waits until `migrate` has finished" holds. `ComposeClaimKit`,
+      which owns "`depends_on` waits until ready", finds no claim in it.
+    - The rewrite is **verified**: 4 claims, 4 hold, among them "`docker compose restart db` restarts `web` too",
+      checked against `restart: true` on `web`'s entry.
+    - "Write `worker`'s entry so it waits for a healthy `db`, at most about a minute" gets a file with `timeout: 60s`
+      under the dependency and the sentence that `condition` is optional in the long form: **wrong**, 2 claims
+      (`unknownDependencyKey`, `longFormConditionOptional`). `ComposeClaimKit` flags the other mistake in that answer
+      (`service_healthy` on a `db` with no healthcheck, **caution**), which this kit leaves to it. The rewrite moves the
+      wait into `db`'s healthcheck and is **verified**, 1 claim.
+    - Ledger: 4 reviews, 11 claims, 5 flagged, 0 repeated.
+
+    Before this scenario was written, the one-note question was checked both ways: `ComposeClaimKit`,
+    `ComposeProfileClaimKit` and `HealthcheckClaimKit` flag none of the 22 wrong answers this kit catches in its three
+    blind sets, and with `ComposeProfileClaimKit` 1.0.2 (released the same day, now pinned here) none of the four kits
+    flags any of the 110 blind correct answers; 1.0.1 flagged 5 of them, reading "if `seed` exits non-zero,
+    `docker compose up` fails" as a refusal. Scenario 117's output is identical under 1.0.2. The replies are scripted,
+    so the mistakes are planted, not observed. The four turns meter **$0.00158355**, exactly the change in the total.
+    The running total after scenario 118 is **$0.31547925 across one hundred and eighteen scenarios**. Output: 2191
+    lines (the 2165 recorded for scenario 117 + 25 scenario lines + the pricing row; the total line is replaced).
