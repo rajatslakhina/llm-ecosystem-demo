@@ -1,5 +1,5 @@
 {
-  "originHash" : "d2beb0e399cbdd190a87be34a41eb97af49b052eb2d3e43d47cdbcaf85ac3288",
+  "originHash" : "6baf66aa374d3b04299f84c264c5129c270689223d54bd9e3ec892e162d9306d",
   "pins" : [
     {
       "identity" : "abstention-policy-kit",
@@ -206,6 +206,15 @@
       "state" : {
         "revision" : "a652b6c900cb55d7513310feba3b0ff4a6c673f2",
         "version" : "1.0.2"
+      }
+    },
+    {
+      "identity" : "compose-restart-claim-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rajatslakhina/compose-restart-claim-kit.git",
+      "state" : {
+        "revision" : "f0230ce6db992b53528db1c4c3c23cfd9db05a98",
+        "version" : "1.0.0"
       }
     },
     {
