@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and nineteen packages in this
+A single runnable demo that wires together all one hundred and twenty packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -177,6 +177,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`ComposeProfileClaimKit`](https://github.com/rajatslakhina/compose-profile-claim-kit) | Answers about compose `profiles` get three things wrong: `--profile x` said to start only the services in `x` (services without `profiles` start too), a dependency's profile said to come along (compose never enables it, and refuses the command: "depends on undefined service", "no such service"), and two profiles written `--profile a,b` (one profile named `a,b`) or a flag put after `up` ("unknown flag"). `ComposeProfileClaimKit` works out what each command the answer names starts on the conversation's file, by the two stages Compose 2.32.4 uses (load with the enabled profiles, where `--profile` flags replace `COMPOSE_PROFILES`; then let named services enable their own), matched against 70 real `docker compose` runs, and checks five rule pairs and the answer's own file and shell blocks. It says nothing where the Docker docs and 2.32.4 disagree (what plain `down` stops). Blind correct answers: 0 of 40 and 0 of 30 flagged. | Scenario 117 |
 | [`ComposeDependsOnClaimKit`](https://github.com/rajatslakhina/compose-depends-on-claim-kit) | Answers about compose `depends_on` get conditions wrong in specific ways: `restart: true` said to restart the dependent when the dependency crashes (only an explicit Compose operation such as `docker compose restart` counts), a condition said to keep watching after startup (it is checked once), a finished one-shot job said to be skipped next time (every `up` runs it again), a service said to wait for a healthy dependency when its entry only waits for the container to start, and `depends_on` sections compose refuses (`- db:` with a condition in a list, a long-form entry without `condition`, `timeout:` under a dependency). `ComposeDependsOnClaimKit` checks 10 rule pairs, what a service of the conversation's file waits for, `docker compose restart` against `restart: true`, and 9 file problems plus cycles, settled against Compose 2.32.4 (54 config and 20 runtime cases). It says nothing where the docs and 2.32.4 differ (recreating a dependency restarts dependents with or without `restart: true`). Blind correct answers: 0 of 40, 0 of 30 and 0 of 40 flagged. | Scenario 118 |
 | [`ComposeRestartClaimKit`](https://github.com/rajatslakhina/compose-restart-claim-kit) | Answers about restart policies get specific things wrong: `on-failure` said to restart a container that exits 0 (only a non-zero code counts), `docker stop` said to be undone right away, `restart:` said to win over `deploy.restart_policy` (compose uses `deploy.restart_policy`, silently), `docker compose config` said to catch a bad policy (only `up` does), and `always:3`, which makes `up` fail. Reads 12 rule pairs, what a service of the conversation's file does after an exit, a stop or a daemon restart, and the restart problems of the answer's own file, settled against Compose 2.32.4 and Engine 27.4. |
+| [`ComposeStopClaimKit`](https://github.com/rajatslakhina/compose-stop-claim-kit) | Answers about slow shutdowns get specific things wrong: `docker compose down` said to kill at once (it sends the stop signal and SIGKILL only after the grace period), `docker compose kill` said to send the service's `stop_signal` (SIGKILL), a default other than 10 seconds, `stop_grace_period` said to beat `-t` (the flag wins), a PID 1 process said to die on a SIGTERM it does not handle (it ignores it), exit 137 read as out-of-memory only, and stop settings compose refuses (`stop_grace_period: 30`, `stop_timeout:`). Reads 10 rule pairs, the grace period and signal one service of the conversation's file gets, and 9 file problems, settled by 39 config/create and 26 runtime oracle cases. Scenario 120. |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -611,7 +612,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and nineteen scenarios, $0.31669925 metered total**. `architecture.svg`
+The current run is **one hundred and twenty scenarios, $0.31799255 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1267,13 +1268,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and nineteen
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and nineteen packages together; the output above is a genuine capture,
+  of all one hundred and twenty packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1284,7 +1285,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and nineteen real packages compose and run," which the sample output
+means "the one hundred and twenty real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3436,3 +3437,32 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     35 neighbour answers. The replies are scripted, so the mistakes are planted, not observed. The four turns meter
     **$0.00122**, exactly the change in the total. The running total after scenario 119 is **$0.31669925 across one
     hundred and nineteen scenarios**. Output: 2218 lines.
+
+120. **`ComposeStopClaimKit`** adds the hundred-and-twentieth scenario. Scenario 119 checks what an answer says about
+    restart policies; this one checks what it says about stopping. Engine 27.4 sends a container its stop signal on
+    `docker stop`, `docker compose stop` and `down` and SIGKILL only once the grace period (10 seconds, or
+    `stop_grace_period`, or `-t`, which wins) runs out; `docker compose kill` sends SIGKILL even when the service sets
+    `stop_signal`; a process running as PID 1 ignores a SIGTERM it does not handle, so `sleep` as PID 1 waited out a 2 s
+    grace period and exited 137, and with `init: true` exited 143 in 0.1 s. `ComposeStopClaimKit` reads 10 rule pairs,
+    the grace period and stop signal one service of the conversation's file gets, and 9 stop-setting problems of the
+    answer's own file.
+
+    One route (`stop-host`, $0.90/$3.60 per million tokens, priced explicitly), scripted replies, one `LLMSession` per
+    turn, metered by `TokenMeterKit`, one `StopLedger` for the conversation.
+    - The question shows `web` (`stop_signal: SIGQUIT`), `worker` (a Python process, `stop_grace_period: 45s`) and `db`
+      (postgres). The answer says `docker compose down` kills the containers immediately, that `worker` gets the
+      default 10 seconds, and that the worker, as PID 1, is terminated by SIGTERM like any other process: **wrong**, 4
+      claims, 3 wrong, and "`web` gets SIGQUIT" holds. `ComposeRestartClaimKit`, which owns whether a stopped container
+      comes back, finds no claim in it.
+    - The rewrite is **verified**: 3 claims, among them "`worker` gets 45 seconds before the SIGKILL".
+    - "Give `db` two minutes" gets `stop_grace_period: 2 minutes` and "`docker compose kill` also waits for that grace
+      period": **wrong**, 2 claims (`graceUnknownUnit` at line 4, `killIsGraceful`). The rewrite writes `2m` and says
+      `docker compose kill` sends SIGKILL right away: **verified**, 2 claims.
+    - Ledger: 4 reviews, 11 claims, 5 flagged, 0 repeated.
+
+    Before this scenario was written, the one-note question was checked both ways: twelve sibling kits at their released
+    versions flag none of the 38 wrong and 150 correct answers in this kit's four blind sets, and this kit reads none of
+    the 287 answers in ComposeRestartClaimKit's blind sets. The replies are scripted, so the mistakes are planted, not
+    observed. The four turns meter **$0.0012933**, exactly the change in the total. The running total after scenario 120
+    is **$0.31799255 across one hundred and twenty scenarios**. Output: 2243 lines (the 2218 recorded for scenario 119 +
+    24 scenario lines + the pricing row; the total line is replaced).

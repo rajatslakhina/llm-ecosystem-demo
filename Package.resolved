@@ -1,5 +1,5 @@
 {
-  "originHash" : "6baf66aa374d3b04299f84c264c5129c270689223d54bd9e3ec892e162d9306d",
+  "originHash" : "17312be4603ecc5380fd2a85daa5bb542f1f61550ba851c7e3708c367afb6f97",
   "pins" : [
     {
       "identity" : "abstention-policy-kit",
@@ -223,6 +223,15 @@
       "location" : "https://github.com/rajatslakhina/compose-secret-claim-kit.git",
       "state" : {
         "revision" : "00c98b6c0389576d20737d70d7aa4872245af495",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "compose-stop-claim-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rajatslakhina/compose-stop-claim-kit.git",
+      "state" : {
+        "revision" : "09363e3a68148e7427c0be8586e282a7951dd67b",
         "version" : "1.0.0"
       }
     },

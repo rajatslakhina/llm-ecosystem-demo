@@ -129,7 +129,8 @@ let package = Package(
         .package(url: "https://github.com/rajatslakhina/compose-secret-claim-kit.git", from: "1.0.0"),
         .package(url: "https://github.com/rajatslakhina/compose-profile-claim-kit.git", from: "1.0.2"),
         .package(url: "https://github.com/rajatslakhina/compose-depends-on-claim-kit.git", from: "1.0.0"),
-        .package(url: "https://github.com/rajatslakhina/compose-restart-claim-kit.git", from: "1.0.0")
+        .package(url: "https://github.com/rajatslakhina/compose-restart-claim-kit.git", from: "1.0.0"),
+        .package(url: "https://github.com/rajatslakhina/compose-stop-claim-kit.git", from: "1.0.0")
     ],
     targets: [
         .executableTarget(
@@ -267,7 +268,8 @@ let package = Package(
                 .product(name: "ComposeSecretClaimKit", package: "compose-secret-claim-kit"),
                 .product(name: "ComposeProfileClaimKit", package: "compose-profile-claim-kit"),
                 .product(name: "ComposeDependsOnClaimKit", package: "compose-depends-on-claim-kit"),
-                .product(name: "ComposeRestartClaimKit", package: "compose-restart-claim-kit")
+                .product(name: "ComposeRestartClaimKit", package: "compose-restart-claim-kit"),
+                .product(name: "ComposeStopClaimKit", package: "compose-stop-claim-kit")
             ]
         )
     ]
