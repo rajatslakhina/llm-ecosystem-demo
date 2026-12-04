@@ -105,5 +105,6 @@ extension EcosystemDemo {
         await runComposeDependsOnClaimScenario(meter: meter)
         await runComposeRestartClaimScenario(meter: meter)
         await runComposeStopClaimScenario(meter: meter)
+        await runComposeNetworkClaimScenario(meter: meter)
     }
 }

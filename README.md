@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and twenty packages in this
+A single runnable demo that wires together all one hundred and twenty-one packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -178,6 +178,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`ComposeDependsOnClaimKit`](https://github.com/rajatslakhina/compose-depends-on-claim-kit) | Answers about compose `depends_on` get conditions wrong in specific ways: `restart: true` said to restart the dependent when the dependency crashes (only an explicit Compose operation such as `docker compose restart` counts), a condition said to keep watching after startup (it is checked once), a finished one-shot job said to be skipped next time (every `up` runs it again), a service said to wait for a healthy dependency when its entry only waits for the container to start, and `depends_on` sections compose refuses (`- db:` with a condition in a list, a long-form entry without `condition`, `timeout:` under a dependency). `ComposeDependsOnClaimKit` checks 10 rule pairs, what a service of the conversation's file waits for, `docker compose restart` against `restart: true`, and 9 file problems plus cycles, settled against Compose 2.32.4 (54 config and 20 runtime cases). It says nothing where the docs and 2.32.4 differ (recreating a dependency restarts dependents with or without `restart: true`). Blind correct answers: 0 of 40, 0 of 30 and 0 of 40 flagged. | Scenario 118 |
 | [`ComposeRestartClaimKit`](https://github.com/rajatslakhina/compose-restart-claim-kit) | Answers about restart policies get specific things wrong: `on-failure` said to restart a container that exits 0 (only a non-zero code counts), `docker stop` said to be undone right away, `restart:` said to win over `deploy.restart_policy` (compose uses `deploy.restart_policy`, silently), `docker compose config` said to catch a bad policy (only `up` does), and `always:3`, which makes `up` fail. Reads 12 rule pairs, what a service of the conversation's file does after an exit, a stop or a daemon restart, and the restart problems of the answer's own file, settled against Compose 2.32.4 and Engine 27.4. |
 | [`ComposeStopClaimKit`](https://github.com/rajatslakhina/compose-stop-claim-kit) | Answers about slow shutdowns get specific things wrong: `docker compose down` said to kill at once (it sends the stop signal and SIGKILL only after the grace period), `docker compose kill` said to send the service's `stop_signal` (SIGKILL), a default other than 10 seconds, `stop_grace_period` said to beat `-t` (the flag wins), a PID 1 process said to die on a SIGTERM it does not handle (it ignores it), exit 137 read as out-of-memory only, and stop settings compose refuses (`stop_grace_period: 30`, `stop_timeout:`). Reads 10 rule pairs, the grace period and signal one service of the conversation's file gets, and 9 file problems, settled by 39 config/create and 26 runtime oracle cases. Scenario 120. |
+| [`ComposeNetworkClaimKit`](https://github.com/rajatslakhina/compose-network-claim-kit) | Answers about services that cannot reach each other get specific things wrong: Docker said to route between `front` and `back` through a service on both (it does not), `depends_on` or `links` said to connect networks (only a shared network does), a service with `networks:` said to stay on `default` (it leaves), `internal: true` said to cut containers off from each other (it cuts outbound access), a missing `external: true` network said to be created (`up` fails), and files compose refuses (`network_mode` with `networks:`, `aliases:` under the service). Reads 16 rule pairs, which named services of the conversation's file reach which and which network each is on, and 10 file problems, settled by 40 config/create cases and 19 runtime projects with resolve/connect probes. Scenario 121. |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -612,7 +613,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and twenty scenarios, $0.31799255 metered total**. `architecture.svg`
+The current run is **one hundred and twenty-one scenarios, $0.319452 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1268,13 +1269,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty-one
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and twenty packages together; the output above is a genuine capture,
+  of all one hundred and twenty-one packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1285,7 +1286,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and twenty real packages compose and run," which the sample output
+means "the one hundred and twenty-one real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3466,3 +3467,34 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     observed. The four turns meter **$0.0012933**, exactly the change in the total. The running total after scenario 120
     is **$0.31799255 across one hundred and twenty scenarios**. Output: 2243 lines (the 2218 recorded for scenario 119 +
     24 scenario lines + the pricing row; the total line is replaced).
+
+121. **`ComposeNetworkClaimKit`** adds the hundred-and-twenty-first scenario. Scenarios 119 and 120 check what an
+    answer says about restarts and stops; this one checks what it says about which services reach which. On Engine 27.4
+    every service of a project joins `<project>_default` and resolves the others by service name; a service that lists
+    `networks:` joins only those; a service on `front` and `back` reaches both sides, but `front`-only and `back`-only
+    services cannot connect, with `links:` or `depends_on` or without; `internal: true` keeps containers talking to each
+    other and cuts outbound access (`ping 1.1.1.1` failed there and worked on `default`). `ComposeNetworkClaimKit` reads
+    16 rule pairs, reach and membership claims about named services of the conversation's file, and 10 network-setting
+    problems of the answer's own file.
+
+    One route (`network-host`, $0.85/$3.40 per million tokens, priced explicitly), scripted replies, one `LLMSession`
+    per turn, metered by `TokenMeterKit`, one `NetworkLedger` for the conversation.
+    - The question shows `web` on `front`, `api` on `front` and `back`, `db` on `back`, and `worker` with no `networks:`
+      key. The answer says `web` reaches `db` because Docker routes traffic between the networks through `api`, that
+      `db` is on `default` too, and that `depends_on` lets `web` reach `db` across networks: **wrong**, 4 claims, 4 wrong
+      (`reach`, `routesBetweenNetworks`, `membership`, `dependencyConnects`). `ComposeClaimKit`, which owns ports and
+      addresses and leaves services with custom networks unchecked, finds no claim in it.
+    - The rewrite is **verified**: 4 claims, among them "`web` can't reach `db`" and "`db` isn't on `default`".
+    - "Keep `db` off the internet, and let `api` reach it as `database`" gets a file with `aliases:` directly under
+      `db` and "Containers on an `internal: true` network can't reach each other": **wrong**, 2 claims
+      (`unknownNetworkKey` at line 7, `internalIsolatesPeers`). The rewrite moves the alias under `back` and marks
+      `back` internal: **verified**, 3 claims.
+    - Ledger: 4 reviews, 13 claims, 6 flagged, 0 repeated.
+
+    Before this scenario was written, the one-note question was checked both ways: thirteen sibling kits at their
+    released versions flag none of the 40 wrong answers in this kit's four blind sets, and this kit reads none of the
+    509 answers in ComposeRestartClaimKit's and ComposeStopClaimKit's blind sets. The replies are scripted, so the
+    mistakes are planted, not observed. The four turns meter **$0.00145945**, exactly the change in the total. The
+    running total after scenario 121 is **$0.319452 across one hundred and twenty-one scenarios**. Output: 2270 lines
+    (the 2243 recorded for scenario 120 + 26 scenario lines + the pricing row). The closing total line had still said
+    "one hundred and nineteen scenarios" since scenario 120 was added; it now names one hundred and twenty-one.
