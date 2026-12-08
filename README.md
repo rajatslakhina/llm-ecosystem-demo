@@ -3560,3 +3560,5 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     exactly the change in the total. The running total after scenario 123 is **$0.3223264 across one hundred and
     twenty-three scenarios**. Output: 2318 lines (the 2295 recorded for scenario 122 + 22 scenario lines + the pricing
     row). The closing total line now names one hundred and twenty-three scenarios.
+    Later the same day `ComposeBuildClaimKit` 1.0.1 (narrower pull-first, unknown-key, missing-target and
+    missing-image readings) replaced 1.0.0 in `Package.resolved`; the 2318 lines stayed byte-identical.

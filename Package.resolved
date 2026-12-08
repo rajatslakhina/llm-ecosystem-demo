@@ -168,8 +168,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rajatslakhina/compose-build-claim-kit.git",
       "state" : {
-        "revision" : "1a1d7a1edf86ee0bebb9aa4aabb83a5a7d4a00dd",
-        "version" : "1.0.0"
+        "revision" : "84d69e9cc13b3519949cfe5c49ffe6abd7fb06d7",
+        "version" : "1.0.1"
       }
     },
     {
