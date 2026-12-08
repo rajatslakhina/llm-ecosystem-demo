@@ -132,7 +132,8 @@ let package = Package(
         .package(url: "https://github.com/rajatslakhina/compose-restart-claim-kit.git", from: "1.0.0"),
         .package(url: "https://github.com/rajatslakhina/compose-stop-claim-kit.git", from: "1.0.0"),
         .package(url: "https://github.com/rajatslakhina/compose-network-claim-kit.git", from: "1.0.0"),
-        .package(url: "https://github.com/rajatslakhina/compose-publish-claim-kit.git", from: "1.0.0")
+        .package(url: "https://github.com/rajatslakhina/compose-publish-claim-kit.git", from: "1.0.0"),
+        .package(url: "https://github.com/rajatslakhina/compose-build-claim-kit.git", from: "1.0.0")
     ],
     targets: [
         .executableTarget(
@@ -273,7 +274,8 @@ let package = Package(
                 .product(name: "ComposeRestartClaimKit", package: "compose-restart-claim-kit"),
                 .product(name: "ComposeStopClaimKit", package: "compose-stop-claim-kit"),
                 .product(name: "ComposeNetworkClaimKit", package: "compose-network-claim-kit"),
-                .product(name: "ComposePublishClaimKit", package: "compose-publish-claim-kit")
+                .product(name: "ComposePublishClaimKit", package: "compose-publish-claim-kit"),
+                .product(name: "ComposeBuildClaimKit", package: "compose-build-claim-kit")
             ]
         )
     ]

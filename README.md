@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and twenty-two packages in this
+A single runnable demo that wires together all one hundred and twenty-three packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -180,6 +180,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`ComposeStopClaimKit`](https://github.com/rajatslakhina/compose-stop-claim-kit) | Answers about slow shutdowns get specific things wrong: `docker compose down` said to kill at once (it sends the stop signal and SIGKILL only after the grace period), `docker compose kill` said to send the service's `stop_signal` (SIGKILL), a default other than 10 seconds, `stop_grace_period` said to beat `-t` (the flag wins), a PID 1 process said to die on a SIGTERM it does not handle (it ignores it), exit 137 read as out-of-memory only, and stop settings compose refuses (`stop_grace_period: 30`, `stop_timeout:`). Reads 10 rule pairs, the grace period and signal one service of the conversation's file gets, and 9 file problems, settled by 39 config/create and 26 runtime oracle cases. Scenario 120. |
 | [`ComposeNetworkClaimKit`](https://github.com/rajatslakhina/compose-network-claim-kit) | Answers about services that cannot reach each other get specific things wrong: Docker said to route between `front` and `back` through a service on both (it does not), `depends_on` or `links` said to connect networks (only a shared network does), a service with `networks:` said to stay on `default` (it leaves), `internal: true` said to cut containers off from each other (it cuts outbound access), a missing `external: true` network said to be created (`up` fails), and files compose refuses (`network_mode` with `networks:`, `aliases:` under the service). Reads 16 rule pairs, which named services of the conversation's file reach which and which network each is on, and 10 file problems, settled by 40 config/create cases and 19 runtime projects with resolve/connect probes. Scenario 121. |
 | [`ComposePublishClaimKit`](https://github.com/rajatslakhina/compose-publish-claim-kit) | Answers about publishing ports get specific things wrong: replicas said to share one fixed host port behind Docker's load balancing (the second fails with "port is already allocated"), `127.0.0.1:8080:80` said to be reachable from a phone (only from the host), `"53:53"` said to publish TCP and UDP (TCP only), `docker compose run` said to publish the service's `ports:` (only with `--service-ports`), `restart` said to apply an edited mapping (it keeps the old one), a container-only entry said to keep its number on the host (it gets a random port). Reads 13 rule pairs and 8 `ports:` problems of the answer's own file, settled by 32 config/create cases and 22 runtime cases probed on loopback and the VM address. Scenario 122. |
+| [`ComposeBuildClaimKit`](https://github.com/rajatslakhina/compose-build-claim-kit) | Answers about building images with Compose get specific things wrong: `build: args:` said to become environment variables of the running container (only the build sees them), `environment:` or `env_file:` said to reach `RUN` steps (they reach only the container), `docker compose up` said to rebuild when the Dockerfile changes (it reuses the image), `docker compose restart` said to build (never), `dockerfile:` said to be relative to the compose file (it is relative to the context), `COPY ../x` said to read outside the context, no `target:` said to mean the first stage (the last). Reads 17 rule pairs and 7 problems of the answer's own `build:` section and Dockerfile, settled by 30 build cases run with BuildKit and the classic builder, 22 `config` cases and 39 `build:` keys. Scenario 123. |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -614,7 +615,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and twenty-two scenarios, $0.320872 metered total**. `architecture.svg`
+The current run is **one hundred and twenty-three scenarios, $0.3223264 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1270,13 +1271,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty-two
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty-three
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and twenty-two packages together; the output above is a genuine capture,
+  of all one hundred and twenty-three packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1287,7 +1288,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and twenty-two real packages compose and run," which the sample output
+means "the one hundred and twenty-three real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3528,3 +3529,34 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     not observed. The four turns meter **$0.00142**, exactly the change in the total. The running total after scenario
     122 is **$0.320872 across one hundred and twenty-two scenarios**. Output: 2295 lines (the 2270 recorded for scenario
     121 + 24 scenario lines + the pricing row).
+
+123. **`ComposeBuildClaimKit`** adds the hundred-and-twenty-third scenario. Scenario 122 checks what an answer says
+    about publishing ports; this one checks what it says about building the image. On Docker Compose 2.32.4, with both
+    the daemon's BuildKit and the classic builder: values under `build: args:` reached a `RUN` step after `ARG` and not
+    the running container; `environment:` and `env_file:` reached the container and not `RUN`; plain `up` reused the
+    image after a Dockerfile edit and `restart` never built; `dockerfile:` resolved from the context and a Dockerfile in
+    `../docker/` built; `image:` + `build:` tagged the build; a missing `target:` stage stopped the build. The builders
+    differ on one case the kit leaves alone: `COPY ../shared/x.txt` with a same-named file inside the context (BuildKit
+    copies the inside file, classic refuses). `ComposeBuildClaimKit` reads 17 rule pairs and 7 problems of the answer's
+    own `build:` section and Dockerfile.
+
+    One route (`build-host`, $0.80/$3.20 per million tokens, priced explicitly), scripted replies, one `LLMSession`
+    per turn, metered by `TokenMeterKit`, one `BuildLedger` for the conversation.
+    - The question shows `web` with `build: args: API_URL` and says neither the build nor the app sees it. The answer
+      says build args become environment variables in the running container, that `docker compose up` rebuilds whenever
+      the Dockerfile changes, and that `dockerfile:` is relative to the compose file: **wrong**, 3 claims, 3 wrong
+      (`argsReachRuntime`, `upRebuildsChanges`, `dockerfileRelativeToComposeFile`). `DockerfileClaimKit`, which owns
+      Dockerfile instructions, finds no claim in it.
+    - The rewrite (`API_URL` under `environment:` too, `ARG API_URL`, `up --build`) is **verified**: 2 claims.
+    - "How do I get the new `dev` stage running?" gets "`docker compose restart web` rebuilds the image with your latest
+      code" and "without `target:`, Compose builds the first stage": **wrong**, 2 claims (`restartRebuilds`,
+      `noTargetFirstStage`). The rewrite (`target: dev`, `up -d --build`) is **verified**.
+    - Ledger: 4 reviews, 9 claims, 5 flagged, 0 repeated.
+
+    Before this scenario was written, the one-note question was checked both ways: the sibling kits at their released
+    versions flag two correct answers in this kit's five blind sets (ComposeVolumeClaimKit and DockerignoreClaimKit,
+    open items for them) and no wrong one, and this kit reads none of the 963 answers in the sibling blind sets kept as
+    JSON. The replies are scripted, so the mistakes are planted, not observed. The four turns meter **$0.0014544**,
+    exactly the change in the total. The running total after scenario 123 is **$0.3223264 across one hundred and
+    twenty-three scenarios**. Output: 2318 lines (the 2295 recorded for scenario 122 + 22 scenario lines + the pricing
+    row). The closing total line now names one hundred and twenty-three scenarios.
