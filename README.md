@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and twenty-three packages in this
+A single runnable demo that wires together all one hundred and twenty-four packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -181,6 +181,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`ComposeNetworkClaimKit`](https://github.com/rajatslakhina/compose-network-claim-kit) | Answers about services that cannot reach each other get specific things wrong: Docker said to route between `front` and `back` through a service on both (it does not), `depends_on` or `links` said to connect networks (only a shared network does), a service with `networks:` said to stay on `default` (it leaves), `internal: true` said to cut containers off from each other (it cuts outbound access), a missing `external: true` network said to be created (`up` fails), and files compose refuses (`network_mode` with `networks:`, `aliases:` under the service). Reads 16 rule pairs, which named services of the conversation's file reach which and which network each is on, and 10 file problems, settled by 40 config/create cases and 19 runtime projects with resolve/connect probes. Scenario 121. |
 | [`ComposePublishClaimKit`](https://github.com/rajatslakhina/compose-publish-claim-kit) | Answers about publishing ports get specific things wrong: replicas said to share one fixed host port behind Docker's load balancing (the second fails with "port is already allocated"), `127.0.0.1:8080:80` said to be reachable from a phone (only from the host), `"53:53"` said to publish TCP and UDP (TCP only), `docker compose run` said to publish the service's `ports:` (only with `--service-ports`), `restart` said to apply an edited mapping (it keeps the old one), a container-only entry said to keep its number on the host (it gets a random port). Reads 13 rule pairs and 8 `ports:` problems of the answer's own file, settled by 32 config/create cases and 22 runtime cases probed on loopback and the VM address. Scenario 122. |
 | [`ComposeBuildClaimKit`](https://github.com/rajatslakhina/compose-build-claim-kit) | Answers about building images with Compose get specific things wrong: `build: args:` said to become environment variables of the running container (only the build sees them), `environment:` or `env_file:` said to reach `RUN` steps (they reach only the container), `docker compose up` said to rebuild when the Dockerfile changes (it reuses the image), `docker compose restart` said to build (never), `dockerfile:` said to be relative to the compose file (it is relative to the context), `COPY ../x` said to read outside the context, no `target:` said to mean the first stage (the last). Reads 17 rule pairs and 7 problems of the answer's own `build:` section and Dockerfile, settled by 30 build cases run with BuildKit and the classic builder, 22 `config` cases and 39 `build:` keys. Scenario 123. |
+| [`EnvFileClaimKit`](https://github.com/rajatslakhina/env-file-claim-kit) | Answers about env-file syntax often give one answer for two parsers. Compose (`.env`, `env_file:`, `docker compose --env-file`) removes quotes, drops ` # comments`, accepts `export` and substitutes `${NAME}`; `docker run --env-file` (and `format: raw`) keeps everything after the first `=` and refuses `export`. Reads 25 facts with their truth per parser, the values an answer gives for a pasted file or a written line (`PRICE=a\$b` gives `a\` unquoted), and the problems of the answer's own env file. Settled by 83 files run through all three entry points with a real container. Scenario 124. |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -615,7 +616,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and twenty-three scenarios, $0.3223264 metered total**. `architecture.svg`
+The current run is **one hundred and twenty-four scenarios, $0.32317465 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1271,13 +1272,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty-three
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty-four
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and twenty-three packages together; the output above is a genuine capture,
+  of all one hundred and twenty-four packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1288,7 +1289,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and twenty-three real packages compose and run," which the sample output
+means "the one hundred and twenty-four real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3562,3 +3563,38 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     row). The closing total line now names one hundred and twenty-three scenarios.
     Later the same day `ComposeBuildClaimKit` 1.0.1 (narrower pull-first, unknown-key, missing-target and
     missing-image readings) replaced 1.0.0 in `Package.resolved`; the 2318 lines stayed byte-identical.
+
+124. **`EnvFileClaimKit`** adds the hundred-and-twenty-fourth scenario. The Compose scenarios so far check what an
+    answer says about the compose file; this one checks what it says about the env file next to it, and about the two
+    parsers Docker has for one. On Docker Compose 2.32.4 and Engine 27.4, with a real container reading its
+    environment through `env -0`: the project `.env`, `env_file:` and `docker compose --env-file` agreed on all 58
+    files (quotes removed, ` #` after a space a comment, `export` accepted, `${NAME}` substituted from keys above the
+    line, a quote that never closes refused); `docker run --env-file` kept everything after the first `=` and refused
+    `export`; `env_file:` with `format: raw` behaved exactly like `docker run`. `EnvFileClaimKit` reads 25 facts with
+    their truth per parser, values for a pasted file or a written line, and the problems of the answer's own file.
+
+    One route (`env-file-host`, $0.75/$3.00 per million tokens, priced explicitly), scripted replies, one `LLMSession`
+    per turn, metered by `TokenMeterKit`, one `EnvFileLedger` for the conversation.
+    - The question passes an env file with `DB_PASS="s3cret" # rotated monthly` to `docker run --env-file` and says
+      Postgres rejects the password. The answer says `docker run` strips the quotes and drops the comment, so `DB_PASS`
+      is `s3cret`: **wrong**, 3 claims, 3 wrong (`quotesRemoved` and `inlineComment` for `dockerRun`, and the value:
+      the CLI gives `"s3cret" # rotated monthly`). `ComposeClaimKit`, which owns what `.env` is for and which source
+      wins, finds no claim in it.
+    - The rewrite (the CLI keeps everything after the `=`; write the value bare, the comment on its own line) is
+      **verified**: 2 claims.
+    - The follow-up moves the file to `env_file:` with `API_URL=http://${HOST}:8080` above `HOST=db` and asks about
+      `PRICE=a\$b`. The answer says Compose resolves `${HOST}` though `HOST` is set later, and that `PRICE=a\$b` gives
+      `a$b`: **wrong**, 3 claims, 2 wrong (`laterKeyVisible`; unquoted, Compose gives `a\` and substitutes `$b`). The
+      rewrite (move `HOST` up, write `$$`) is **verified**: 2 claims.
+    - Ledger: 4 reviews, 10 claims, 5 flagged, 0 repeated.
+
+    Writing this scenario found two bugs in `EnvFileClaimKit` 1.0.0. A value followed by a comma was dropped as
+    partial, and "quotes and comment included" read as "the comment is removed". Before the fix, the rewrite came out
+    **wrong** and answer 3's `PRICE` value went unread. Both are fixed in 1.0.1, which this demo resolves. The
+    one-note question was checked both ways: the 16 sibling Docker and Compose kits flag none of this kit's correct or
+    wrong blind answers (ComposeMergeClaimKit reads one neighbour, an open item for it), and this kit flags none of
+    the 1243 answers in the sibling blind sets. The replies are scripted, so the mistakes are planted, not observed.
+    The four turns meter **$0.00084825**, exactly the change in the total. The running total after scenario 124 is
+    **$0.32317465 across one hundred and twenty-four scenarios**. Output: 2342 lines (the 2318 recorded for scenario
+    123 + 23 scenario lines + the pricing row). The closing total line now names one hundred and twenty-four
+    scenarios.

@@ -1,5 +1,5 @@
 {
-  "originHash" : "312f1eb0a02233eeccd5068f6581f834c6005aedad63e0b2d26dd66ad618a58f",
+  "originHash" : "9c237deb81325f69fd376a2e58b80d3c9ce91eb721530022daff6467231ee499",
   "pins" : [
     {
       "identity" : "abstention-policy-kit",
@@ -412,6 +412,15 @@
       "location" : "https://github.com/rajatslakhina/entrypoint-claim-kit.git",
       "state" : {
         "revision" : "ec2ec592820fe82ba07efff265a27ca731f770d4",
+        "version" : "1.0.1"
+      }
+    },
+    {
+      "identity" : "env-file-claim-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rajatslakhina/env-file-claim-kit.git",
+      "state" : {
+        "revision" : "fe163581d4655ca6ec0c20b453225c8175cecff6",
         "version" : "1.0.1"
       }
     },
