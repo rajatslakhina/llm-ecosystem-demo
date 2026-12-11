@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and twenty-four packages in this
+A single runnable demo that wires together all one hundred and twenty-five packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -182,6 +182,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`ComposePublishClaimKit`](https://github.com/rajatslakhina/compose-publish-claim-kit) | Answers about publishing ports get specific things wrong: replicas said to share one fixed host port behind Docker's load balancing (the second fails with "port is already allocated"), `127.0.0.1:8080:80` said to be reachable from a phone (only from the host), `"53:53"` said to publish TCP and UDP (TCP only), `docker compose run` said to publish the service's `ports:` (only with `--service-ports`), `restart` said to apply an edited mapping (it keeps the old one), a container-only entry said to keep its number on the host (it gets a random port). Reads 13 rule pairs and 8 `ports:` problems of the answer's own file, settled by 32 config/create cases and 22 runtime cases probed on loopback and the VM address. Scenario 122. |
 | [`ComposeBuildClaimKit`](https://github.com/rajatslakhina/compose-build-claim-kit) | Answers about building images with Compose get specific things wrong: `build: args:` said to become environment variables of the running container (only the build sees them), `environment:` or `env_file:` said to reach `RUN` steps (they reach only the container), `docker compose up` said to rebuild when the Dockerfile changes (it reuses the image), `docker compose restart` said to build (never), `dockerfile:` said to be relative to the compose file (it is relative to the context), `COPY ../x` said to read outside the context, no `target:` said to mean the first stage (the last). Reads 17 rule pairs and 7 problems of the answer's own `build:` section and Dockerfile, settled by 30 build cases run with BuildKit and the classic builder, 22 `config` cases and 39 `build:` keys. Scenario 123. |
 | [`EnvFileClaimKit`](https://github.com/rajatslakhina/env-file-claim-kit) | Answers about env-file syntax often give one answer for two parsers. Compose (`.env`, `env_file:`, `docker compose --env-file`) removes quotes, drops ` # comments`, accepts `export` and substitutes `${NAME}`; `docker run --env-file` (and `format: raw`) keeps everything after the first `=` and refuses `export`. Reads 23 facts with their truth per parser, the values an answer gives for a pasted file or a written line (`PRICE=a\$b` gives `a\` unquoted), and the problems of the answer's own env file. Settled by 70 files run through `.env`, `env_file:` and `docker run --env-file` with a real container, plus 13 `format: raw` files. Scenario 124. |
+| [`ComposeProjectClaimKit`](https://github.com/rajatslakhina/compose-project-claim-kit) | Answers about why containers got the wrong name, or why a `.env` stopped applying, often get Compose's project rules wrong. Reads the order of the five name sources (`-p`, `COMPOSE_PROJECT_NAME` in the shell, then in `.env`, the top-level `name:`, the folder), which sources refuse an invalid name (`-p`, `COMPOSE_PROJECT_NAME`) and which normalise it (the folder, `name:`), the four default file names and which wins, parent-directory search, where `.env` is read under `-f`, `--project-directory` and `--env-file`, `COMPOSE_FILE` separators, container names (`<project>-<service>-1`), and the project name an answer states for a setup the conversation pins. 17 facts, settled by 107 cases run with `docker compose config` on Compose 2.32.4. Scenario 125. |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -616,7 +617,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and twenty-four scenarios, $0.32317465 metered total**. `architecture.svg`
+The current run is **one hundred and twenty-five scenarios, $0.32436565 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1272,13 +1273,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty-four
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty-five
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and twenty-four packages together; the output above is a genuine capture,
+  of all one hundred and twenty-five packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1289,7 +1290,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and twenty-four real packages compose and run," which the sample output
+means "the one hundred and twenty-five real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3597,4 +3598,40 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     The four turns meter **$0.00084825**, exactly the change in the total. The running total after scenario 124 is
     **$0.32317465 across one hundred and twenty-four scenarios**. Output: 2342 lines (the 2318 recorded for scenario
     123 + 23 scenario lines + the pricing row). The closing total line now names one hundred and twenty-four
+    scenarios.
+
+125. **`ComposeProjectClaimKit`** adds the hundred-and-twenty-fifth scenario. The Compose scenarios so far check what
+    an answer says about one compose file; this one checks what it says about how Compose finds that file and names the
+    project around it. On Docker Compose 2.32.4, with `docker compose ... config --format json` in a clean environment
+    (101 + 6 cases, one fresh directory tree each): the name comes from `-p`, then `COMPOSE_PROJECT_NAME` in the shell,
+    then in `.env`, then `name:` (the last `-f` file that sets one), then the project directory's name; the folder name
+    and `name:` are lowercased and cleaned silently, while `-p` and `COMPOSE_PROJECT_NAME` refuse anything that is not
+    already valid (exit 15); `compose.yaml` beats `compose.yml`, `docker-compose.yml` and `docker-compose.yaml` (and
+    `.yml` beats `.yaml` for the `docker-compose` names); with `-f sub/compose.yaml` only `sub/.env` is read;
+    `COMPOSE_FILE` splits on `:` on macOS; containers are `<project>-<service>-<n>`.
+
+    One route (`compose-project-host`, $0.75/$3.00 per million tokens, priced explicitly), scripted replies, one
+    `LLMSession` per turn, metered by `TokenMeterKit`, one `ProjectLedger` for the conversation.
+    - The question: two developers cloned the repo to `~/code/ShopAPI/` and `~/work/ShopAPI/` on one build host and
+      keep restarting each other's containers; can `-p Shop` keep them apart? The answer says the project is named
+      after the full path so two checkouts never collide, that the web container is `shopapi_web_1`, and that `-p Shop`
+      works because Compose lowercases it: **wrong**, 3 claims, 3 wrong (same folder name, same project; v2 writes
+      `shopapi-web-1`; `-p` refuses `Shop`). `EnvFileClaimKit` and `ComposeMergeClaimKit` read it and find no claim.
+    - The rewrite (both clones are `shopapi` and share containers, `shopapi-web-1`, `-p Shop` refused, give each clone a
+      lowercase name) is **verified**: 3 claims.
+    - The follow-up moves the file to `deploy/`, runs `docker compose -f deploy/compose.yaml up -d` from the root where
+      `.env` sets `COMPOSE_PROJECT_NAME`, and asks how to add a file through `COMPOSE_FILE`. The answer says `.env` is
+      still read from the directory the command runs in and that `COMPOSE_FILE` is comma-separated, with a comma in its
+      own `export` line: **wrong**, 3 claims, 3 wrong. `EnvFileClaimKit` and `ComposeMergeClaimKit` stay quiet again.
+      The rewrite (the project directory is `deploy/`, so `deploy/.env`; `:` between files) is **verified**: 1 claim.
+    - Ledger: 4 reviews, 10 claims, 6 flagged, 0 repeated.
+
+    The conversation was a test in the kit (`ConversationTests`) before it was wired here, and it passed against the
+    local kit before the tag. The one-note question was checked both ways: this kit flags none of the 1523 answers in
+    the 17 sibling kits' blind sets; ComposeVolumeClaimKit flags 11 of this kit's 150 correct blind answers (it reads
+    "an `--env-file` path is relative to the current directory" as its own relative-path rule), an open item for it,
+    and no sibling flags any of this scenario's four answers. The replies are scripted, so the mistakes are planted,
+    not observed. The four turns meter **$0.001191**, exactly the change in the total. The running total after scenario
+    125 is **$0.32436565 across one hundred and twenty-five scenarios**. Output: 2367 lines (the 2342 recorded for
+    scenario 124 + 24 scenario lines + the pricing row). The closing total line now names one hundred and twenty-five
     scenarios.
