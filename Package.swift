@@ -136,7 +136,7 @@ let package = Package(
         .package(url: "https://github.com/rajatslakhina/compose-build-claim-kit.git", from: "1.0.0"),
         .package(url: "https://github.com/rajatslakhina/env-file-claim-kit.git", from: "1.0.0"),
         .package(url: "https://github.com/rajatslakhina/compose-project-claim-kit.git", from: "1.0.0"),
-        .package(url: "https://github.com/rajatslakhina/compose-include-claim-kit.git", from: "1.0.1")
+        .package(url: "https://github.com/rajatslakhina/compose-include-claim-kit.git", from: "1.0.2")
     ],
     targets: [
         .executableTarget(

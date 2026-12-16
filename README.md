@@ -3663,7 +3663,10 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
 
     The conversation ran against the local kit before the tag. Writing it found a bug the kit's tests had missed: a
     finding's `sentence` carried the reader's working copy ("`payments/.env` (the included .env)"), so 1.0.1 reports
-    the answer's own words, and this demo depends on `from: "1.0.1"`. The one-note question was checked both ways:
+    the answer's own words. A probe written after that found the plain verb "include" marked a turn as being about
+    `include:` (1.0.1 flagged four true Docker answers such as "`docker build .` includes the current directory"), so
+    1.0.2 needs `include:` or an include noun, and this demo depends on `from: "1.0.2"`. Neither change alters this
+    scenario's output. The one-note question was checked both ways:
     this kit flags none of the 1773 answers in the 18 sibling kits' blind sets; ComposeProjectClaimKit flags one of
     this kit's 90 correct blind answers (it reads `docker compose -f compose.yaml -f ci.yaml config` as an order
     claim), an open item for it, and no sibling flags any of this scenario's four answers. The replies are scripted,

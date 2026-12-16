@@ -1,5 +1,5 @@
 {
-  "originHash" : "01ddcee67221dc3c96edbedde4d7b353d522307584511509b1890bfc88767677",
+  "originHash" : "f8941a8ecd0712f71c240b7129276cb56f74c1c2cbc1c3d6f2db60c01fde8144",
   "pins" : [
     {
       "identity" : "abstention-policy-kit",
@@ -204,8 +204,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rajatslakhina/compose-include-claim-kit.git",
       "state" : {
-        "revision" : "c928ee6741f2f4043a0f8a91de12fecce3d0b7d4",
-        "version" : "1.0.1"
+        "revision" : "3e6ed2beda38e8361c125a10c782976998db19fa",
+        "version" : "1.0.2"
       }
     },
     {
