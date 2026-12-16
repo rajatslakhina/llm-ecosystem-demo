@@ -141,7 +141,8 @@ extension EcosystemDemo {
             (.composePublishHost, ModelPricing(inputPerMillion: 0.8, outputPerMillion: 3.2)),
             (.composeBuildHost, ModelPricing(inputPerMillion: 0.8, outputPerMillion: 3.2)),
             (.envFileHost, ModelPricing(inputPerMillion: 0.75, outputPerMillion: 3.0)),
-            (.composeProjectHost, ModelPricing(inputPerMillion: 0.75, outputPerMillion: 3.0))
+            (.composeProjectHost, ModelPricing(inputPerMillion: 0.75, outputPerMillion: 3.0)),
+            (.composeIncludeHost, ModelPricing(inputPerMillion: 0.7, outputPerMillion: 2.8))
         ]
     }
 }
