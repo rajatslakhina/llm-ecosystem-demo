@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and twenty-six packages in this
+A single runnable demo that wires together all one hundred and twenty-seven packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -184,6 +184,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`EnvFileClaimKit`](https://github.com/rajatslakhina/env-file-claim-kit) | Answers about env-file syntax often give one answer for two parsers. Compose (`.env`, `env_file:`, `docker compose --env-file`) removes quotes, drops ` # comments`, accepts `export` and substitutes `${NAME}`; `docker run --env-file` (and `format: raw`) keeps everything after the first `=` and refuses `export`. Reads 23 facts with their truth per parser, the values an answer gives for a pasted file or a written line (`PRICE=a\$b` gives `a\` unquoted), and the problems of the answer's own env file. Settled by 70 files run through `.env`, `env_file:` and `docker run --env-file` with a real container, plus 13 `format: raw` files. Scenario 124. |
 | [`ComposeProjectClaimKit`](https://github.com/rajatslakhina/compose-project-claim-kit) | Answers about why containers got the wrong name, or why a `.env` stopped applying, often get Compose's project rules wrong. Reads the order of the five name sources (`-p`, `COMPOSE_PROJECT_NAME` in the shell, then in `.env`, the top-level `name:`, the folder), which sources refuse an invalid name (`-p`, `COMPOSE_PROJECT_NAME`) and which normalise it (the folder, `name:`), the four default file names and which wins, parent-directory search, where `.env` is read under `-f`, `--project-directory` and `--env-file`, `COMPOSE_FILE` separators, container names (`<project>-<service>-1`), and the project name an answer states for a setup the conversation pins. 17 facts, settled by 107 cases run with `docker compose config` on Compose 2.32.4. Scenario 125. |
 | [`ComposeIncludeClaimKit`](https://github.com/rajatslakhina/compose-include-claim-kit) | Answers about splitting a compose file with the top-level `include:` often get its rules wrong. Reads 22 facts (redefining an included service conflicts instead of overriding it, relative paths resolve from the included file's folder, the included `.env` fills only that file and loses to the shell and the project's `.env`, an include's `env_file:` replaces that `.env` and is relative to the including file, a missing file stops Compose, `required:` and misspelled keys are silently ignored, `extends` cannot reach an included service, profiles still apply), the order of the values, and unknown keys in the answer's own include items. Settled by 53 cases run through `docker compose config` on Compose 2.32.4. Scenario 126. |
+| [`ComposeExtendsClaimKit`](https://github.com/rajatslakhina/compose-extends-claim-kit) | Answers about sharing a service definition with `extends:` often repeat rules from old documentation or guess at the merge. Reads 26 facts (`depends_on` and `volumes_from` are not inherited while `networks:`, `profiles:` and `container_name:` are, `command` and `entrypoint` replace the base's, `environment`, `labels`, `build.args` and `healthcheck` merge key by key, `ports` and `env_file` are combined, `volumes` merge by container path, a base from another file keeps its own folder for relative paths, is not added to the project and brings no top-level volumes, networks or secrets, a `.env` next to it is not read, an override of the base does not reach services extending it, `extends` without `file:` cannot see another `-f` file, chains work, cycles and missing bases stop Compose, `extends` is still supported, unknown keys are ignored), the order of the values (override file > extending service > base), and the answer's own `extends:` keys. Settled by 42 cases run through `docker compose config` on Compose 2.32.4. Scenario 127. |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -618,7 +619,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and twenty-six scenarios, $0.32534915 metered total**. `architecture.svg`
+The current run is **one hundred and twenty-seven scenarios, $0.32619755 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1274,13 +1275,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty-six
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty-seven
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and twenty-six packages together; the output above is a genuine capture,
+  of all one hundred and twenty-seven packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1291,7 +1292,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and twenty-six real packages compose and run," which the sample output
+means "the one hundred and twenty-seven real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3674,3 +3675,36 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     The running total after scenario 126 is **$0.32534915 across one hundred and twenty-six scenarios**. Output: 2391
     lines (the 2367 recorded for scenario 125 + 23 scenario lines + the pricing row). The closing total line now names
     one hundred and twenty-six scenarios.
+
+127. **`ComposeExtendsClaimKit`** adds the hundred-and-twenty-seventh scenario. Scenario 126 checks what an answer says
+    about splitting a project with `include:`; this one checks what it says about sharing one service definition with
+    a service's `extends:`. On Docker Compose 2.32.4, with `docker compose config --format json` in a clean
+    environment (42 cases, one fresh folder tree each): `depends_on` and `volumes_from` are not inherited, while
+    service `networks:`, `profiles:` and `container_name:` are; `command` and `entrypoint` replace the base's;
+    `environment`, `labels`, `build.args` and `healthcheck` merge key by key, the extending service winning; a base
+    from another file resolves its relative paths from its own folder, is not added to the project and brings no
+    top-level volumes, networks or secrets; a `.env` next to it is never read; `extends` is resolved inside each file
+    before the files are merged, so an override of the base does not reach services that extend it.
+
+    One route (`compose-extends-host`, $0.70/$2.80 per million tokens, priced explicitly), scripted replies, one
+    `LLMSession` per turn, metered by `TokenMeterKit`, one `ExtendsLedger` for the conversation.
+    - The question: every project reuses `app` from `common/base.yaml` with `extends`; does the extending service get
+      the base's `depends_on: [db]`, and which `.env` fills the base file's `${VAR}`s? The answer says `depends_on`
+      is inherited and that the `.env` next to `common/base.yaml` is used: **wrong**, 2 claims, 2 wrong.
+      `ComposeMergeClaimKit` and `ComposeDependsOnClaimKit` read it and find no claim.
+    - The rewrite (`depends_on` is not inherited, so declare it; the base folder's `.env` is not read) is
+      **verified**: 2 claims.
+    - The follow-up: `api` extends `app` and needs another start command and one more variable. The answer says the
+      command is appended and that a local `environment` replaces the base's entirely: **wrong**, 2 claims, 2 wrong.
+      The neighbours stay quiet again. The rewrite (the command replaces the base's; the maps merge key by key) is
+      **verified**: 2 claims.
+    - Ledger: 4 reviews, 8 claims, 4 flagged, 0 repeated.
+
+    The conversation was run through the kit and through all 19 sibling Docker and Compose kits before the tag; it
+    found that "`api` extends `app`" did not open the kit's gate, which 1.0.0 fixed before release. The one-note
+    question was checked both ways: the siblings flag none of the kit's 90 correct blind answers, and the kit reads
+    none of the 1923 answers in the siblings' blind sets. The replies are scripted, so the mistakes are planted, not
+    observed. The four turns meter **$0.0008484**, exactly the change in the total. The running total after scenario
+    127 is **$0.32619755 across one hundred and twenty-seven scenarios**. Output: 2414 lines (the 2391 recorded for
+    scenario 126 + 22 scenario lines + the pricing row). The closing total line now names one hundred and
+    twenty-seven scenarios.
