@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and twenty-seven packages in this
+A single runnable demo that wires together all one hundred and twenty-eight packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -185,6 +185,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`ComposeProjectClaimKit`](https://github.com/rajatslakhina/compose-project-claim-kit) | Answers about why containers got the wrong name, or why a `.env` stopped applying, often get Compose's project rules wrong. Reads the order of the five name sources (`-p`, `COMPOSE_PROJECT_NAME` in the shell, then in `.env`, the top-level `name:`, the folder), which sources refuse an invalid name (`-p`, `COMPOSE_PROJECT_NAME`) and which normalise it (the folder, `name:`), the four default file names and which wins, parent-directory search, where `.env` is read under `-f`, `--project-directory` and `--env-file`, `COMPOSE_FILE` separators, container names (`<project>-<service>-1`), and the project name an answer states for a setup the conversation pins. 17 facts, settled by 107 cases run with `docker compose config` on Compose 2.32.4. Scenario 125. |
 | [`ComposeIncludeClaimKit`](https://github.com/rajatslakhina/compose-include-claim-kit) | Answers about splitting a compose file with the top-level `include:` often get its rules wrong. Reads 22 facts (redefining an included service conflicts instead of overriding it, relative paths resolve from the included file's folder, the included `.env` fills only that file and loses to the shell and the project's `.env`, an include's `env_file:` replaces that `.env` and is relative to the including file, a missing file stops Compose, `required:` and misspelled keys are silently ignored, `extends` cannot reach an included service, profiles still apply), the order of the values, and unknown keys in the answer's own include items. Settled by 53 cases run through `docker compose config` on Compose 2.32.4. Scenario 126. |
 | [`ComposeExtendsClaimKit`](https://github.com/rajatslakhina/compose-extends-claim-kit) | Answers about sharing a service definition with `extends:` often repeat rules from old documentation or guess at the merge. Reads 26 facts (`depends_on` and `volumes_from` are not inherited while `networks:`, `profiles:` and `container_name:` are, `command` and `entrypoint` replace the base's, `environment`, `labels`, `build.args` and `healthcheck` merge key by key, `ports` and `env_file` are combined, `volumes` merge by container path, a base from another file keeps its own folder for relative paths, is not added to the project and brings no top-level volumes, networks or secrets, a `.env` next to it is not read, an override of the base does not reach services extending it, `extends` without `file:` cannot see another `-f` file, chains work, cycles and missing bases stop Compose, `extends` is still supported, unknown keys are ignored), the order of the values (override file > extending service > base), and the answer's own `extends:` keys. Settled by 42 cases run through `docker compose config` on Compose 2.32.4. Scenario 127. |
+| [`ComposeResourcesClaimKit`](https://github.com/rajatslakhina/compose-resources-claim-kit) | Answers about capping a service's memory and CPU often repeat Compose v1 advice. Reads 29 facts (plain `docker compose up`, `create` and `run` apply `deploy.resources.limits` with no Swarm and no `--compatibility`, the service-level keys still work and the `version:` line changes nothing, `mem_limit` and its deploy twin with different values stop Compose instead of one winning, a memory reservation sets nothing aside and is not checked against the host, `reservations.cpus` sets nothing, a memory limit alone leaves swap at twice the limit, `memswap_limit` is memory plus swap, `512Mi` and a bare number under the deploy key are refused while `512MiB` and `'512 MB'` work, `cpus` takes `0.5` or `'0.5'` but not `'50%'` or `500m`, `cpus` above the host is refused, `cpu_shares` is a weight, a container past its memory limit is OOM-killed with exit 137, a GPU reservation reaches the container) and the answer's own compose file (differing twins, unreadable values, swap and reservation bounds, devices without `capabilities:`). Settled by 53 cases run through `docker compose config`, `create`/`up`/`run` and `docker inspect` on Compose 2.32.4 and Engine 27.4. Scenario 128. |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -619,7 +620,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and twenty-seven scenarios, $0.32619755 metered total**. `architecture.svg`
+The current run is **one hundred and twenty-eight scenarios, $0.32703895 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1275,13 +1276,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty-seven
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty-eight
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and twenty-seven packages together; the output above is a genuine capture,
+  of all one hundred and twenty-eight packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1292,7 +1293,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and twenty-seven real packages compose and run," which the sample output
+means "the one hundred and twenty-eight real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3708,3 +3709,35 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     127 is **$0.32619755 across one hundred and twenty-seven scenarios**. Output: 2414 lines (the 2391 recorded for
     scenario 126 + 22 scenario lines + the pricing row). The closing total line now names one hundred and
     twenty-seven scenarios.
+
+128. **`ComposeResourcesClaimKit`** adds the hundred-and-twenty-eighth scenario. Scenario 127 checks what an answer
+    says about sharing a service definition with `extends:`; this one checks what it says about capping a service's
+    memory and CPU. Measured on Docker Compose 2.32.4 and Engine 27.4 (53 cases: `docker compose config`, then
+    `create`, `up -d` or `run -d`, then `docker inspect` of the container's `HostConfig` and `State`, using only the
+    cached `swift:6.0` image): plain `docker compose up` applies `deploy.resources.limits` with no Swarm and no
+    `--compatibility`; `mem_limit` and `deploy.resources.limits.memory` with different values stop Compose
+    (`can't set distinct values`) instead of one winning; a memory reservation is recorded only as a soft limit, and a
+    64 GB reservation started on a 2 GB VM; a memory limit alone sets `MemorySwap` to twice the limit; past its limit
+    a container is OOM-killed with exit code 137.
+
+    One route (`compose-limits-host`, $0.70/$2.80 per million tokens, priced explicitly; the name keeps to the
+    pricing table's 20-character column), scripted replies, one `LLMSession` per turn, metered by `TokenMeterKit`,
+    one `ResourcesLedger` for the conversation.
+    - The question: an `api` container keeps dying with exit code 137 under plain `docker compose up` on one host;
+      where do the caps go, and does a memory limit stop it swapping? The answer says `docker compose up` ignores
+      `deploy.resources.limits` (only Swarm applies it) and that a memory limit turns swap off: **wrong**, 2 claims,
+      2 wrong. `ComposeClaimKit` reads it and finds no claim; `UnitClaimKit` finds no conversion.
+    - The rewrite (plain `up` applies the deploy limits; a memory limit alone does not turn swap off) is
+      **verified**: 2 claims.
+    - The follow-up: a leftover `mem_limit: 1g` next to a `512M` deploy limit, and a 1g reservation. The answer says
+      the deploy value takes precedence and that the reservation guarantees the memory: **wrong**, 2 claims, 2 wrong.
+      The neighbours stay quiet again. The rewrite (different values stop Compose; a reservation is a soft limit and
+      sets nothing aside) is **verified**: 2 claims.
+    - Ledger: 4 reviews, 8 claims, 4 flagged, 0 repeated.
+
+    The four answers were also run through the 23 sibling kits the cross-kit check uses (every Docker and Compose kit,
+    plus YAML, unit and arithmetic): none flags any of them. The replies are scripted, so the mistakes are planted,
+    not observed. The four turns meter **$0.0008414**, exactly the change in the total. The running total after
+    scenario 128 is **$0.32703895 across one hundred and twenty-eight scenarios**. Output: 2437 lines (the 2414
+    recorded for scenario 127, re-measured identical on 2026-12-20, + 22 scenario lines + the pricing row). The
+    closing total line now names one hundred and twenty-eight scenarios.

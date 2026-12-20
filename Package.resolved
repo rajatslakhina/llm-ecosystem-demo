@@ -1,5 +1,5 @@
 {
-  "originHash" : "673b692942a089cda1f5ff380986d6e1a05ab50740c2ef23d4c8c669693a791b",
+  "originHash" : "0a37b0f5f49a780ba5311b91ad05d9947aa2df536e1284d52d664f756e9b1cad",
   "pins" : [
     {
       "identity" : "abstention-policy-kit",
@@ -259,6 +259,15 @@
       "location" : "https://github.com/rajatslakhina/compose-publish-claim-kit.git",
       "state" : {
         "revision" : "97351d45ffd513df300b9878b3d4fafe2e9d3ca3",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "compose-resources-claim-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rajatslakhina/compose-resources-claim-kit.git",
+      "state" : {
+        "revision" : "f6247946d74e79d6fedbcd69a0da6b2038947fc5",
         "version" : "1.0.0"
       }
     },
