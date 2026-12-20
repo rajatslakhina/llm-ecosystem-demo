@@ -3740,4 +3740,7 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     not observed. The four turns meter **$0.0008414**, exactly the change in the total. The running total after
     scenario 128 is **$0.32703895 across one hundred and twenty-eight scenarios**. Output: 2437 lines (the 2414
     recorded for scenario 127, re-measured identical on 2026-12-20, + 22 scenario lines + the pricing row). The
-    closing total line now names one hundred and twenty-eight scenarios.
+    closing total line now names one hundred and twenty-eight scenarios. The demo depends on 1.0.1 (same day): a probe
+    of 1.0.0 with ordinary Docker talk (a deploy job, "before Compose V2 ... was ignored", a short reply to a question
+    about another key) flagged 7 of 13 correct answers; 1.0.1 reads none of them, and this scenario's output is
+    unchanged (2437 lines, the same verdicts and total).
