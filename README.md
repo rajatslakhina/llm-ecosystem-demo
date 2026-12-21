@@ -3777,4 +3777,6 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     recorded for scenario 128, re-measured identical on 2026-12-21, + 25 scenario lines + the pricing row). The
     closing total line now names one hundred and twenty-nine scenarios. The Compose scenarios (104 on) moved into
     their own `runComposeScenarios` group when this one took `runAnswerPathScenarios` past the 50-line body limit;
-    the order and the output are unchanged.
+    the order and the output are unchanged. The demo depends on 1.0.1 (same day): a probe of 1.0.0 with true statements from the other side
+    of each fact flagged all eight; 1.0.1 flags none of them, and this scenario's output is unchanged (2463 lines, the
+    same verdicts and total).

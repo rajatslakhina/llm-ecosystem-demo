@@ -1,5 +1,5 @@
 {
-  "originHash" : "aa8d2c69f1d7f6a45a9fed985504069bbb27d28648acd9bcf8398792165724b2",
+  "originHash" : "fee6f37c079bdd150a749cf29fd3851a12debfcb3056f30f3c8aeb0d0cc3ba6e",
   "pins" : [
     {
       "identity" : "abstention-policy-kit",
@@ -222,8 +222,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rajatslakhina/compose-logging-claim-kit.git",
       "state" : {
-        "revision" : "eb689cacf91eef2e71c1658daef26d650db2a891",
-        "version" : "1.0.0"
+        "revision" : "fff0d0e7288f91c102e6530b13d05e2ad6a55d22",
+        "version" : "1.0.1"
       }
     },
     {
