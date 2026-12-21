@@ -95,6 +95,13 @@ extension EcosystemDemo {
         await runDockerignoreClaimScenario(meter: meter)
         await runDockerfileClaimScenario(meter: meter)
         await runEntrypointClaimScenario(meter: meter)
+        await runComposeScenarios(meter: meter)
+    }
+
+    /// The Docker Compose claim scenarios, from scenario 104 on. Split out of `runAnswerPathScenarios` when the
+    /// hundred-and-twenty-ninth scenario took it past the 50-line body limit; the order, and so the output, is
+    /// unchanged.
+    static func runComposeScenarios(meter: TokenMeter) async {
         await runComposeClaimScenario(meter: meter)
         await runComposeMergeClaimScenario(meter: meter)
         await runComposeCommandClaimScenario(meter: meter)
@@ -113,5 +120,6 @@ extension EcosystemDemo {
         await runComposeIncludeClaimScenario(meter: meter)
         await runComposeExtendsClaimScenario(meter: meter)
         await runComposeResourcesClaimScenario(meter: meter)
+        await runComposeLoggingClaimScenario(meter: meter)
     }
 }
