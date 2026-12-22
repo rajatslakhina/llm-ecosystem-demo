@@ -3812,5 +3812,8 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     kit, YAML, unit and arithmetic, and `ComposeLoggingClaimKit`): none flags any of them. The replies are scripted,
     so the mistakes are planted, not observed. The four turns meter **$0.0013958**, exactly the change in the total.
     The running total after scenario 130 is **$0.32929995 across one hundred and thirty scenarios**. Output: 2490
-    lines (the 2463 recorded for scenario 129, re-measured identical on 2026-12-22, + 26 scenario lines + the pricing
+    lines (the 2463 recorded for scenario 129, re-measured on 2026-12-22 with the same line count and total, + 26 scenario lines + the pricing
     row); `diff` against that baseline shows only additions and the two total lines.
+    The demo depends on 1.0.1 (same day): on 1.0.0, 8 of 12 true sentences behind a lead that negates a setting
+    ("Without `read_only: true`, `/tmp` is writable") were flagged; 1.0.1 flags none, and this scenario's output is
+    unchanged (2490 lines, the same verdicts and total).

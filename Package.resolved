@@ -1,5 +1,5 @@
 {
-  "originHash" : "97d62c9d16b28d236c3051d1c81168871e90d794807aa7bf06dde4a3917f5a8d",
+  "originHash" : "80436355ae9097a9132abf0abf05b8ba471e1db1a502afd546d1410a3e5d4c50",
   "pins" : [
     {
       "identity" : "abstention-policy-kit",
@@ -213,8 +213,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rajatslakhina/compose-hardening-claim-kit.git",
       "state" : {
-        "revision" : "b25b8ca166a06366ad9690a95f3dda66fcec1ed5",
-        "version" : "1.0.0"
+        "revision" : "778e525e01037a217ff17969c7678762f1d5f10d",
+        "version" : "1.0.1"
       }
     },
     {
