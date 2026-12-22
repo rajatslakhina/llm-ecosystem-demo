@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and twenty-nine packages in this
+A single runnable demo that wires together all one hundred and thirty packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -187,6 +187,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`ComposeExtendsClaimKit`](https://github.com/rajatslakhina/compose-extends-claim-kit) | Answers about sharing a service definition with `extends:` often repeat rules from old documentation or guess at the merge. Reads 26 facts (`depends_on` and `volumes_from` are not inherited while `networks:`, `profiles:` and `container_name:` are, `command` and `entrypoint` replace the base's, `environment`, `labels`, `build.args` and `healthcheck` merge key by key, `ports` and `env_file` are combined, `volumes` merge by container path, a base from another file keeps its own folder for relative paths, is not added to the project and brings no top-level volumes, networks or secrets, a `.env` next to it is not read, an override of the base does not reach services extending it, `extends` without `file:` cannot see another `-f` file, chains work, cycles and missing bases stop Compose, `extends` is still supported, unknown keys are ignored), the order of the values (override file > extending service > base), and the answer's own `extends:` keys. Settled by 42 cases run through `docker compose config` on Compose 2.32.4. Scenario 127. |
 | [`ComposeResourcesClaimKit`](https://github.com/rajatslakhina/compose-resources-claim-kit) | Answers about capping a service's memory and CPU often repeat Compose v1 advice. Reads 29 facts (plain `docker compose up`, `create` and `run` apply `deploy.resources.limits` with no Swarm and no `--compatibility`, the service-level keys still work and the `version:` line changes nothing, `mem_limit` and its deploy twin with different values stop Compose instead of one winning, a memory reservation sets nothing aside and is not checked against the host, `reservations.cpus` sets nothing, a memory limit alone leaves swap at twice the limit, `memswap_limit` is memory plus swap, `512Mi` and a bare number under the deploy key are refused while `512MiB` and `'512 MB'` work, `cpus` takes `0.5` or `'0.5'` but not `'50%'` or `500m`, `cpus` above the host is refused, `cpu_shares` is a weight, a container past its memory limit is OOM-killed with exit 137, a GPU reservation reaches the container) and the answer's own compose file (differing twins, unreadable values, swap and reservation bounds, devices without `capabilities:`). Settled by 53 cases run through `docker compose config`, `create`/`up`/`run` and `docker inspect` on Compose 2.32.4 and Engine 27.4. Scenario 128. |
 | [`ComposeLoggingClaimKit`](https://github.com/rajatslakhina/compose-logging-claim-kit) | Answers about container logs filling a disk often say Docker rotates logs by default or that `docker logs` stops working with a remote driver. Reads 27 facts (the default `json-file` setup does not rotate and `max-file` alone changes nothing, `docker compose config` checks no option names or values while the Engine checks names at create and values at start, `max-size`/`max-file`/`compress` belong to `json-file` and `local` and are refused by `syslog`, `gelf`, `fluentd`, `awslogs` and `splunk`, a bare number is accepted but an unquoted boolean is refused, `10Mi` is refused, `compress` needs two files, rotation discards old lines, `docker logs` still reads remote drivers unless `cache-disabled`, `none` keeps nothing but attached `up` still prints, `fluentd` without a server blocks start, `gelf` needs `gelf-address`, `loki` needs its plugin, top-level `logging:` and `driver_opts:` are refused while an `x-logging` anchor works, `docker compose restart` keeps the old settings and `up -d` recreates, logs are gone after `down`) and the answer's own compose file (rotation options on remote drivers, `max_size`, booleans, `10Mi`, `max-file` below 1, `compress` with one file, `gelf` without an address, `mode` typos, `driver_opts:`, top-level `logging:`). Settled by 65 cases run through `docker compose config`, `create`/`up -d`, `docker inspect`, `docker logs` and `docker compose logs` on Compose 2.32.4 and Engine 27.4. Scenario 129. |
+| [`ComposeHardeningClaimKit`](https://github.com/rajatslakhina/compose-hardening-claim-kit) | Answers about hardening a Compose service often say a non-root user can't bind port 80, that `/tmp` stays writable under `read_only: true`, or that `no-new-privileges` drops root's capabilities. Reads 32 kinds of claim (root's default 14 capabilities, what `read_only` covers and that a privileged container can remount it, tmpfs `noexec`, size and restart behaviour, `cap_drop: [ALL]` and `chown`, port 80 without `NET_BIND_SERVICE`, `cap_add` winning over `cap_drop`, `CAP_` and lower-case names, `cap_add: [ALL]` is not `privileged: true`, `cap_drop` has no effect on a privileged container, no capabilities for a non-root `user:`, what `no-new-privileges` does and its spellings, numeric and named users, `docker compose exec`'s user, a new volume's owner, supplementary groups) and the answer's own compose file (`cap_add` as a string, unknown capabilities, `- no-new-privileges: true` as a mapping, misspelled `no-new-privileges`, `user: 1000` unquoted). Settled by 56 cases with a probe inside each container (capabilities, `NoNewPrivs`, writable paths, port 80) on Compose 2.32.4 and Engine 27.4. Scenario 130. |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -621,7 +622,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and twenty-nine scenarios, $0.32790415 metered total**. `architecture.svg`
+The current run is **one hundred and thirty scenarios, $0.32929995 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1277,13 +1278,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and twenty-nine
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and thirty
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and twenty-nine packages together; the output above is a genuine capture,
+  of all one hundred and thirty packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1294,7 +1295,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and twenty-nine real packages compose and run," which the sample output
+means "the one hundred and thirty real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3780,3 +3781,36 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     the order and the output are unchanged. The demo depends on 1.0.1 (same day): a probe of 1.0.0 with true statements from the other side
     of each fact flagged all eight; 1.0.1 flags none of them, and this scenario's output is unchanged (2463 lines, the
     same verdicts and total).
+130. **`ComposeHardeningClaimKit`** adds the hundred-and-thirtieth scenario. Scenario 129 checks what an answer says
+    about a service's `logging:` block; this one checks what it says about the service's hardening keys (`read_only`,
+    `tmpfs`, `cap_add`, `cap_drop`, `privileged`, `security_opt: no-new-privileges`, `user`). Measured on Docker
+    Compose 2.32.4 and Engine 27.4 (56 cases, the oracle run three times: `docker compose config`, then `create` or
+    `up -d`, and a probe inside each container that printed its uid, groups, `CapEff`, `NoNewPrivs`, seccomp mode,
+    which paths it could write and whether it could bind port 80): root gets 14 capabilities by default, without
+    `NET_ADMIN`; uid 1000, and root after `cap_drop: [ALL]`, bound port 80 (the Engine sets
+    `ip_unprivileged_port_start=0`); under `read_only: true`, `/tmp` was read-only and `/dev/shm` writable;
+    `no-new-privileges` set `NoNewPrivs` and left the 14 capabilities; `cap_add: [ALL]` kept seccomp on and `/dev` at
+    15 entries; `docker compose exec` ran as the service's `user:`; `user: 1000` unquoted and
+    `- no-new-privileges: true` were refused by Compose.
+
+    One route (`compose-harden-host`, $0.70/$2.80 per million tokens, priced explicitly), scripted replies, one
+    `LLMSession` per turn, metered by `TokenMeterKit`, one `HardeningLedger` for the conversation.
+    - The question: the team hardens its `api` service (non-root, read-only, dropped capabilities); the app writes to
+      `/tmp` and listens on port 80. The answer says a non-root user can't bind port 80, that `/tmp` stays writable
+      under `read_only: true` and that `no-new-privileges` drops root's capabilities, and its compose file has
+      `user: 1000` and `- no-new-privileges: true`: **wrong**, 5 claims, 5 wrong (3 statements, 2 compose-file
+      refusals). `ComposeClaimKit` finds no claim; `YAMLClaimKit` reads the file and verifies it (YAML-wise it is
+      fine), so no second note.
+    - The rewrite (port 80 needs no capability on the default network; `/tmp` is read-only, so mount a tmpfs;
+      `no-new-privileges` removes no capabilities) is **verified**: 3 claims.
+    - The follow-up: is `cap_add: [ALL]` the same as `privileged: true`, and does `docker compose exec` run as root?
+      The answer says yes to both: **wrong**, 2 claims, 2 wrong. The neighbours stay quiet. The rewrite (not the same:
+      seccomp stays on and the devices stay hidden; `exec` runs as the service's `user:`) is **verified**: 2 claims.
+    - Ledger: 4 reviews, 12 claims, 7 flagged, 0 repeated.
+
+    The four answers were also run through the 25 sibling kits the cross-kit check uses (every Docker and Compose
+    kit, YAML, unit and arithmetic, and `ComposeLoggingClaimKit`): none flags any of them. The replies are scripted,
+    so the mistakes are planted, not observed. The four turns meter **$0.0013958**, exactly the change in the total.
+    The running total after scenario 130 is **$0.32929995 across one hundred and thirty scenarios**. Output: 2490
+    lines (the 2463 recorded for scenario 129, re-measured identical on 2026-12-22, + 26 scenario lines + the pricing
+    row); `diff` against that baseline shows only additions and the two total lines.

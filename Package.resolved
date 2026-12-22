@@ -1,5 +1,5 @@
 {
-  "originHash" : "fee6f37c079bdd150a749cf29fd3851a12debfcb3056f30f3c8aeb0d0cc3ba6e",
+  "originHash" : "97d62c9d16b28d236c3051d1c81168871e90d794807aa7bf06dde4a3917f5a8d",
   "pins" : [
     {
       "identity" : "abstention-policy-kit",
@@ -205,6 +205,15 @@
       "location" : "https://github.com/rajatslakhina/compose-extends-claim-kit.git",
       "state" : {
         "revision" : "565f4836f6dedcf09366f73b9c30578a15abde24",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "compose-hardening-claim-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rajatslakhina/compose-hardening-claim-kit.git",
+      "state" : {
+        "revision" : "b25b8ca166a06366ad9690a95f3dda66fcec1ed5",
         "version" : "1.0.0"
       }
     },
