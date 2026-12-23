@@ -13,7 +13,7 @@ extension ProviderIdentifier {
 
 extension EcosystemDemo {
     /// The hundred-and-thirty-first scenario: what an answer says about a Docker Compose service's `ulimits`, `sysctls`
-    /// and `shm_size`, checked against 87 cases measured on Docker Compose 2.32.4 and Engine 27.4 (a probe inside each
+    /// and `shm_size`, checked against 92 cases measured on Docker Compose 2.32.4 and Engine 27.4 (a probe inside each
     /// container read `/proc/self/limits`, `/proc/sys`, `/dev/shm` and how many children it could fork).
     ///
     /// `ProviderGatewayKit` carries four turns and `TokenMeterKit` meters them. A team moves a search stack to Compose:
