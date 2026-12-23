@@ -140,7 +140,8 @@ let package = Package(
         .package(url: "https://github.com/rajatslakhina/compose-extends-claim-kit.git", from: "1.0.0"),
         .package(url: "https://github.com/rajatslakhina/compose-resources-claim-kit.git", from: "1.0.1"),
         .package(url: "https://github.com/rajatslakhina/compose-logging-claim-kit.git", from: "1.0.1"),
-        .package(url: "https://github.com/rajatslakhina/compose-hardening-claim-kit.git", from: "1.0.1")
+        .package(url: "https://github.com/rajatslakhina/compose-hardening-claim-kit.git", from: "1.0.1"),
+        .package(url: "https://github.com/rajatslakhina/compose-kernel-claim-kit.git", from: "1.0.0")
     ],
     targets: [
         .executableTarget(
@@ -289,7 +290,8 @@ let package = Package(
                 .product(name: "ComposeExtendsClaimKit", package: "compose-extends-claim-kit"),
                 .product(name: "ComposeResourcesClaimKit", package: "compose-resources-claim-kit"),
                 .product(name: "ComposeLoggingClaimKit", package: "compose-logging-claim-kit"),
-                .product(name: "ComposeHardeningClaimKit", package: "compose-hardening-claim-kit")
+                .product(name: "ComposeHardeningClaimKit", package: "compose-hardening-claim-kit"),
+                .product(name: "ComposeKernelClaimKit", package: "compose-kernel-claim-kit")
             ]
         )
     ]

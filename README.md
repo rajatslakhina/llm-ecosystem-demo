@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and thirty packages in this
+A single runnable demo that wires together all one hundred and thirty-one packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -188,6 +188,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`ComposeResourcesClaimKit`](https://github.com/rajatslakhina/compose-resources-claim-kit) | Answers about capping a service's memory and CPU often repeat Compose v1 advice. Reads 29 facts (plain `docker compose up`, `create` and `run` apply `deploy.resources.limits` with no Swarm and no `--compatibility`, the service-level keys still work and the `version:` line changes nothing, `mem_limit` and its deploy twin with different values stop Compose instead of one winning, a memory reservation sets nothing aside and is not checked against the host, `reservations.cpus` sets nothing, a memory limit alone leaves swap at twice the limit, `memswap_limit` is memory plus swap, `512Mi` and a bare number under the deploy key are refused while `512MiB` and `'512 MB'` work, `cpus` takes `0.5` or `'0.5'` but not `'50%'` or `500m`, `cpus` above the host is refused, `cpu_shares` is a weight, a container past its memory limit is OOM-killed with exit 137, a GPU reservation reaches the container) and the answer's own compose file (differing twins, unreadable values, swap and reservation bounds, devices without `capabilities:`). Settled by 53 cases run through `docker compose config`, `create`/`up`/`run` and `docker inspect` on Compose 2.32.4 and Engine 27.4. Scenario 128. |
 | [`ComposeLoggingClaimKit`](https://github.com/rajatslakhina/compose-logging-claim-kit) | Answers about container logs filling a disk often say Docker rotates logs by default or that `docker logs` stops working with a remote driver. Reads 27 facts (the default `json-file` setup does not rotate and `max-file` alone changes nothing, `docker compose config` checks no option names or values while the Engine checks names at create and values at start, `max-size`/`max-file`/`compress` belong to `json-file` and `local` and are refused by `syslog`, `gelf`, `fluentd`, `awslogs` and `splunk`, a bare number is accepted but an unquoted boolean is refused, `10Mi` is refused, `compress` needs two files, rotation discards old lines, `docker logs` still reads remote drivers unless `cache-disabled`, `none` keeps nothing but attached `up` still prints, `fluentd` without a server blocks start, `gelf` needs `gelf-address`, `loki` needs its plugin, top-level `logging:` and `driver_opts:` are refused while an `x-logging` anchor works, `docker compose restart` keeps the old settings and `up -d` recreates, logs are gone after `down`) and the answer's own compose file (rotation options on remote drivers, `max_size`, booleans, `10Mi`, `max-file` below 1, `compress` with one file, `gelf` without an address, `mode` typos, `driver_opts:`, top-level `logging:`). Settled by 65 cases run through `docker compose config`, `create`/`up -d`, `docker inspect`, `docker logs` and `docker compose logs` on Compose 2.32.4 and Engine 27.4. Scenario 129. |
 | [`ComposeHardeningClaimKit`](https://github.com/rajatslakhina/compose-hardening-claim-kit) | Answers about hardening a Compose service often say a non-root user can't bind port 80, that `/tmp` stays writable under `read_only: true`, or that `no-new-privileges` drops root's capabilities. Reads 32 kinds of claim (root's default 14 capabilities, what `read_only` covers and that a privileged container can remount it, tmpfs `noexec`, size and restart behaviour, `cap_drop: [ALL]` and `chown`, port 80 without `NET_BIND_SERVICE`, `cap_add` winning over `cap_drop`, `CAP_` and lower-case names, `cap_add: [ALL]` is not `privileged: true`, `cap_drop` has no effect on a privileged container, no capabilities for a non-root `user:`, what `no-new-privileges` does and its spellings, numeric and named users, `docker compose exec`'s user, a new volume's owner, supplementary groups) and the answer's own compose file (`cap_add` as a string, unknown capabilities, `- no-new-privileges: true` as a mapping, misspelled `no-new-privileges`, `user: 1000` unquoted). Settled by 56 cases with a probe inside each container (capabilities, `NoNewPrivs`, writable paths, port 80) on Compose 2.32.4 and Engine 27.4. Scenario 130. |
+| [`ComposeKernelClaimKit`](https://github.com/rajatslakhina/compose-kernel-claim-kit) | Answers about a Compose service's limits often put `vm.max_map_count` under `sysctls:`, set `nofile: -1`, read a bare `shm_size: 2048` as megabytes, or cap a root service with `nproc`. Reads 29 kinds of claim (a single value sets both limits, the `soft`/`hard` form needs both, soft above hard fails at start, what `docker compose config` and `create` let through, `nofile` and `-1`, the host's `fs.nr_open`, the list form, limits reaching `exec` and non-root users, raising a hard limit from inside, `nproc` and root, `nproc` across containers, `vm.*` and other host-wide sysctls, namespaced `net.*`/`kernel.shm*`/`fs.mqueue.*`, host network and IPC modes, read-only `/proc/sys`, YAML booleans, `ip_unprivileged_port_start`, `/dev/shm`'s 64 MB default, `shm_size` units and bytes, `mem_limit` accounting, `ipc: host`, restart, misspelled keys) and the answer's own compose file. Settled by 92 cases with a probe inside each container (`/proc/self/limits`, `/proc/sys`, `/dev/shm`, forks) on Compose 2.32.4 and Engine 27.4. Scenario 131. |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -622,7 +623,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and thirty scenarios, $0.32929995 metered total**. `architecture.svg`
+The current run is **one hundred and thirty-one scenarios, $0.33089665 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1278,13 +1279,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and thirty
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and thirty-one
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and thirty packages together; the output above is a genuine capture,
+  of all one hundred and thirty-one packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1295,7 +1296,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and thirty real packages compose and run," which the sample output
+means "the one hundred and thirty-one real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3817,3 +3818,37 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     The demo depends on 1.0.1 (same day): on 1.0.0, 8 of 12 true sentences behind a lead that negates a setting
     ("Without `read_only: true`, `/tmp` is writable") were flagged; 1.0.1 flags none, and this scenario's output is
     unchanged (2490 lines, the same verdicts and total).
+
+131. **`ComposeKernelClaimKit`** adds the hundred-and-thirty-first scenario. Scenario 130 checks what an answer says
+    about a service's hardening keys; this one checks what it says about the service's `ulimits`, `sysctls` and
+    `shm_size`. Measured on Docker Compose 2.32.4 and Engine 27.4 (92 cases: `docker compose config`, then `create` or
+    `up -d`, and a probe inside each container that printed its limits from `/proc/self/limits`, a set of sysctls,
+    how `/proc/sys` was mounted, the size of `/dev/shm`, which `ulimit` changes it could make and how many children it
+    could fork): `vm.max_map_count`, `vm.overcommit_memory`, `fs.file-max`, `fs.inotify.*` and `kernel.pid_max` under
+    `sysctls:` passed `config` and `create` and failed at start ("is not in a separate kernel namespace");
+    `net.core.somaxconn` and `kernel.shmmax` were set per container; `/proc/sys` was read-only for root; `nofile: -1`
+    failed at start and `memlock: -1` gave unlimited; `shm_size: 2048` gave a 4 KB `/dev/shm`; root forked 30
+    children under `nproc: 5`; 120 MB written to `/dev/shm` under `mem_limit: 64m` was OOM-killed.
+
+    One route (`compose-kernel-host`, $0.70/$2.80 per million tokens, priced explicitly), scripted replies, one
+    `LLMSession` per turn, metered by `TokenMeterKit`, one `KernelLedger` for the conversation.
+    - The question: a team moves a search stack to Compose (Elasticsearch wants `vm.max_map_count` and unlimited open
+      files, a headless-Chrome PDF renderer, a gateway that forks a worker per connection as root). The answer says a
+      bare `shm_size: 2048` is 2 GB and that `nproc` caps the root gateway, and its compose file has `nofile: -1`,
+      `memlock` without `hard` and `vm.max_map_count` under `sysctls:`: **wrong**, 5 claims, 5 wrong (2 statements, 3
+      compose-file problems). `ComposeClaimKit` and `ComposeResourcesClaimKit` find no claim; `YAMLClaimKit` reads the
+      file and verifies it, so no second note.
+    - The rewrite (`vm.max_map_count` belongs to the host; `nofile` gets a number, which sets both limits; a bare
+      `shm_size` is bytes; `pids_limit` caps the root gateway) is **verified**: 4 claims.
+    - The follow-up: can the entrypoint `sysctl -w net.core.somaxconn`, and does `docker compose config` catch a
+      `vm.*` sysctl? The answer says yes to both: **wrong**, 2 claims, 2 wrong. The neighbours stay quiet. The rewrite
+      (`/proc/sys` is read-only, so use `sysctls:`; `config` passes `vm.*`, the container fails at start) is
+      **verified**: 3 claims.
+    - Ledger: 4 reviews, 14 claims, 7 flagged, 0 repeated.
+
+    The sibling kits the cross-kit check uses (26: every Docker and Compose kit including `ComposeHardeningClaimKit`
+    1.0.1, YAML, unit and arithmetic) flag none of the kit's 302 correct test answers. The replies are scripted, so the
+    mistakes are planted, not observed. The four turns meter **$0.0015967**, exactly the change in the total. The
+    running total after scenario 131 is **$0.33089665 across one hundred and thirty-one scenarios**. Output: 2519
+    lines (the 2490 recorded for scenario 130 + 28 scenario lines + the pricing row); `diff` against that capture
+    shows only additions and the two total lines.
