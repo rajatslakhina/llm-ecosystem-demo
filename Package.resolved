@@ -1,5 +1,5 @@
 {
-  "originHash" : "3f5e4b61bd9ee3263536531adc4dbf280dc9a8eeb9595815d870e8eb3c98e64c",
+  "originHash" : "9061c07378383548bb9754c53a2e132cc44110e0b7a0f407ea88abd8ff91a3f8",
   "pins" : [
     {
       "identity" : "abstention-policy-kit",
@@ -251,6 +251,15 @@
       "state" : {
         "revision" : "0d34581bdae40b8d5143215d7c1ab254f1a85e47",
         "version" : "1.0.2"
+      }
+    },
+    {
+      "identity" : "compose-namespace-claim-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rajatslakhina/compose-namespace-claim-kit.git",
+      "state" : {
+        "revision" : "d54684c44c0a5f9e39b209320e4581bd8552f72a",
+        "version" : "1.0.0"
       }
     },
     {

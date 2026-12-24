@@ -123,5 +123,6 @@ extension EcosystemDemo {
         await runComposeLoggingClaimScenario(meter: meter)
         await runComposeHardeningClaimScenario(meter: meter)
         await runComposeKernelClaimScenario(meter: meter)
+        await runComposeNamespaceClaimScenario(meter: meter)
     }
 }

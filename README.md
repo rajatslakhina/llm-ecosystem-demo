@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and thirty-one packages in this
+A single runnable demo that wires together all one hundred and thirty-two packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -189,6 +189,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`ComposeLoggingClaimKit`](https://github.com/rajatslakhina/compose-logging-claim-kit) | Answers about container logs filling a disk often say Docker rotates logs by default or that `docker logs` stops working with a remote driver. Reads 27 facts (the default `json-file` setup does not rotate and `max-file` alone changes nothing, `docker compose config` checks no option names or values while the Engine checks names at create and values at start, `max-size`/`max-file`/`compress` belong to `json-file` and `local` and are refused by `syslog`, `gelf`, `fluentd`, `awslogs` and `splunk`, a bare number is accepted but an unquoted boolean is refused, `10Mi` is refused, `compress` needs two files, rotation discards old lines, `docker logs` still reads remote drivers unless `cache-disabled`, `none` keeps nothing but attached `up` still prints, `fluentd` without a server blocks start, `gelf` needs `gelf-address`, `loki` needs its plugin, top-level `logging:` and `driver_opts:` are refused while an `x-logging` anchor works, `docker compose restart` keeps the old settings and `up -d` recreates, logs are gone after `down`) and the answer's own compose file (rotation options on remote drivers, `max_size`, booleans, `10Mi`, `max-file` below 1, `compress` with one file, `gelf` without an address, `mode` typos, `driver_opts:`, top-level `logging:`). Settled by 65 cases run through `docker compose config`, `create`/`up -d`, `docker inspect`, `docker logs` and `docker compose logs` on Compose 2.32.4 and Engine 27.4. Scenario 129. |
 | [`ComposeHardeningClaimKit`](https://github.com/rajatslakhina/compose-hardening-claim-kit) | Answers about hardening a Compose service often say a non-root user can't bind port 80, that `/tmp` stays writable under `read_only: true`, or that `no-new-privileges` drops root's capabilities. Reads 32 kinds of claim (root's default 14 capabilities, what `read_only` covers and that a privileged container can remount it, tmpfs `noexec`, size and restart behaviour, `cap_drop: [ALL]` and `chown`, port 80 without `NET_BIND_SERVICE`, `cap_add` winning over `cap_drop`, `CAP_` and lower-case names, `cap_add: [ALL]` is not `privileged: true`, `cap_drop` has no effect on a privileged container, no capabilities for a non-root `user:`, what `no-new-privileges` does and its spellings, numeric and named users, `docker compose exec`'s user, a new volume's owner, supplementary groups) and the answer's own compose file (`cap_add` as a string, unknown capabilities, `- no-new-privileges: true` as a mapping, misspelled `no-new-privileges`, `user: 1000` unquoted). Settled by 56 cases with a probe inside each container (capabilities, `NoNewPrivs`, writable paths, port 80) on Compose 2.32.4 and Engine 27.4. Scenario 130. |
 | [`ComposeKernelClaimKit`](https://github.com/rajatslakhina/compose-kernel-claim-kit) | Answers about a Compose service's limits often put `vm.max_map_count` under `sysctls:`, set `nofile: -1`, read a bare `shm_size: 2048` as megabytes, or cap a root service with `nproc`. Reads 29 kinds of claim (a single value sets both limits, the `soft`/`hard` form needs both, soft above hard fails at start, what `docker compose config` and `create` let through, `nofile` and `-1`, the host's `fs.nr_open`, the list form, limits reaching `exec` and non-root users, raising a hard limit from inside, `nproc` and root, `nproc` across containers, `vm.*` and other host-wide sysctls, namespaced `net.*`/`kernel.shm*`/`fs.mqueue.*`, host network and IPC modes, read-only `/proc/sys`, YAML booleans, `ip_unprivileged_port_start`, `/dev/shm`'s 64 MB default, `shm_size` units and bytes, `mem_limit` accounting, `ipc: host`, restart, misspelled keys) and the answer's own compose file. Settled by 92 cases with a probe inside each container (`/proc/self/limits`, `/proc/sys`, `/dev/shm`, forks) on Compose 2.32.4 and Engine 27.4. Scenario 131. |
+| [`ComposeNamespaceClaimKit`](https://github.com/rajatslakhina/compose-namespace-claim-kit) | Answers about sharing namespaces between Compose services often say `pid: "service:x"` shares the network too, give `ipc: "service:x"` without `ipc: shareable` on x, size an IPC joiner's `/dev/shm` with its own `shm_size`, or trust `docker compose config` to catch `pid: shared`. Reads 29 kinds of claim (shared processes, PID 1, filesystem and network not shared, signals and `/proc/<pid>/root` for root and uid 1000, `cap_drop: [ALL]`, `pid: host`, the implicit `depends_on`, `container:` refs, restart, stop and `--force-recreate` of the donor, the joiner's fast stop, `shareable`, `/dev/shm`, `ipc: none`/`host`, hostnames, `uts: host`, `cgroup: host`, what `config` catches, the `*_mode` keys) and the answer's own compose file, by 70 cases measured on Compose 2.32.4 and Engine 27.4 (three oracle runs). Scenario 132. |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -623,7 +624,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and thirty-one scenarios, $0.33089665 metered total**. `architecture.svg`
+The current run is **one hundred and thirty-two scenarios, $0.33232255 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1279,13 +1280,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and thirty-one
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and thirty-two
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and thirty-one packages together; the output above is a genuine capture,
+  of all one hundred and thirty-two packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1296,7 +1297,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and thirty-one real packages compose and run," which the sample output
+means "the one hundred and thirty-two real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3851,4 +3852,38 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     mistakes are planted, not observed. The four turns meter **$0.0015967**, exactly the change in the total. The
     running total after scenario 131 is **$0.33089665 across one hundred and thirty-one scenarios**. Output: 2519
     lines (the 2490 recorded for scenario 130 + 28 scenario lines + the pricing row); `diff` against that capture
+    shows only additions and the two total lines.
+
+132. **`ComposeNamespaceClaimKit`** adds the hundred-and-thirty-second scenario. Scenario 131 checks what an answer says
+    about a service's `ulimits`, `sysctls` and `shm_size`; this one checks what it says about sharing the PID, IPC,
+    UTS and cgroup namespaces between services. Measured on Docker Compose 2.32.4 and Engine 27.4 (70 cases, three
+    oracle runs that agreed on every shared case: a donor and a joiner, `docker compose config`, then `up -d` or
+    `create`, and a probe in each service that compared its `/proc/self/ns/*` inodes with the donor's and the Docker
+    host's, checked PID 1, `kill -0` and `/proc/<pid>/root`, `/dev/shm` and the hostname; then `restart`, `stop`,
+    `kill` and `--force-recreate` of the donor): `pid: "service:x"` shared only the PID namespace (not the network,
+    not the filesystem); the joiner's command got PID 8; `ipc: "service:x"` failed to start without `ipc: shareable`
+    on x; the joiner's `shm_size` was ignored; `--force-recreate x` left a PID joiner exited and an IPC joiner in x's
+    old namespace; `docker compose config` passed `pid: shared` and refused `cgroup: shared`.
+
+    One route (`compose-namespace-host`, $0.70/$2.80 per million tokens, priced explicitly), scripted replies, one
+    `LLMSession` per turn, metered by `TokenMeterKit`, one `NamespaceLedger` for the conversation.
+    - The question: a team adds a `py-spy` profiler sidecar that must see an API's processes and scrape its metrics on
+      `localhost:9100`, and a video worker that shares the API's `/dev/shm`. The answer says `pid: "service:api"`
+      shares the API's network too and that the worker's own `shm_size: 1g` sizes its `/dev/shm`, and its compose
+      file gives the worker `ipc: "service:api"` with no `ipc: shareable` on the API: **wrong**, 3 claims, 3 wrong (2
+      statements, 1 compose-file problem). `ComposeClaimKit`, `ComposeNetworkClaimKit` and `ComposeKernelClaimKit`
+      find no claim, so no second note.
+    - The rewrite (the profiler reaches `api:9100`; `ipc: shareable` on the API; `shm_size` on the API) is
+      **verified**: 4 claims.
+    - The follow-up: does `--force-recreate api` keep the profiler working, and does `docker compose config` catch a
+      bad `pid:` value? The answer says yes to both: **wrong**, 2 claims, 2 wrong. The neighbours stay quiet. The
+      rewrite (the profiler is left exited until a plain `up -d`; `config` passes `pid: shared`) is **verified**: 2
+      claims.
+    - Ledger: 4 reviews, 11 claims, 5 flagged, 0 repeated.
+
+    The sibling kits the cross-kit check uses (27: every Docker and Compose kit including `ComposeKernelClaimKit`,
+    YAML, unit and arithmetic) flag none of the kit's 207 correct test answers. The replies are scripted, so the
+    mistakes are planted, not observed. The four turns meter **$0.0014259**, exactly the change in the total. The
+    running total after scenario 132 is **$0.33232255 across one hundred and thirty-two scenarios**. Output: 2545
+    lines (the 2519 recorded for scenario 131 + 25 scenario lines + the pricing row); `diff` against that capture
     shows only additions and the two total lines.
