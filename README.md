@@ -1,6 +1,6 @@
 # LLM Ecosystem Demo
 
-A single runnable demo that wires together all one hundred and thirty-two packages in this
+A single runnable demo that wires together all one hundred and thirty-three packages in this
 ecosystem — [`ProviderGatewayKit`](https://github.com/rajatslakhina/foundation-model-provider-gateway),
 [`TokenMeterKit`](https://github.com/rajatslakhina/token-meter-kit),
 [`StructuredOutputKit`](https://github.com/rajatslakhina/structured-output-kit),
@@ -190,6 +190,7 @@ one bad reply isolated to its own item instead of taking the job down.
 | [`ComposeHardeningClaimKit`](https://github.com/rajatslakhina/compose-hardening-claim-kit) | Answers about hardening a Compose service often say a non-root user can't bind port 80, that `/tmp` stays writable under `read_only: true`, or that `no-new-privileges` drops root's capabilities. Reads 32 kinds of claim (root's default 14 capabilities, what `read_only` covers and that a privileged container can remount it, tmpfs `noexec`, size and restart behaviour, `cap_drop: [ALL]` and `chown`, port 80 without `NET_BIND_SERVICE`, `cap_add` winning over `cap_drop`, `CAP_` and lower-case names, `cap_add: [ALL]` is not `privileged: true`, `cap_drop` has no effect on a privileged container, no capabilities for a non-root `user:`, what `no-new-privileges` does and its spellings, numeric and named users, `docker compose exec`'s user, a new volume's owner, supplementary groups) and the answer's own compose file (`cap_add` as a string, unknown capabilities, `- no-new-privileges: true` as a mapping, misspelled `no-new-privileges`, `user: 1000` unquoted). Settled by 56 cases with a probe inside each container (capabilities, `NoNewPrivs`, writable paths, port 80) on Compose 2.32.4 and Engine 27.4. Scenario 130. |
 | [`ComposeKernelClaimKit`](https://github.com/rajatslakhina/compose-kernel-claim-kit) | Answers about a Compose service's limits often put `vm.max_map_count` under `sysctls:`, set `nofile: -1`, read a bare `shm_size: 2048` as megabytes, or cap a root service with `nproc`. Reads 29 kinds of claim (a single value sets both limits, the `soft`/`hard` form needs both, soft above hard fails at start, what `docker compose config` and `create` let through, `nofile` and `-1`, the host's `fs.nr_open`, the list form, limits reaching `exec` and non-root users, raising a hard limit from inside, `nproc` and root, `nproc` across containers, `vm.*` and other host-wide sysctls, namespaced `net.*`/`kernel.shm*`/`fs.mqueue.*`, host network and IPC modes, read-only `/proc/sys`, YAML booleans, `ip_unprivileged_port_start`, `/dev/shm`'s 64 MB default, `shm_size` units and bytes, `mem_limit` accounting, `ipc: host`, restart, misspelled keys) and the answer's own compose file. Settled by 92 cases with a probe inside each container (`/proc/self/limits`, `/proc/sys`, `/dev/shm`, forks) on Compose 2.32.4 and Engine 27.4. Scenario 131. |
 | [`ComposeNamespaceClaimKit`](https://github.com/rajatslakhina/compose-namespace-claim-kit) | Answers about sharing namespaces between Compose services often say `pid: "service:x"` shares the network too, give `ipc: "service:x"` without `ipc: shareable` on x, size an IPC joiner's `/dev/shm` with its own `shm_size`, or trust `docker compose config` to catch `pid: shared`. Reads 29 kinds of claim (shared processes, PID 1, filesystem and network not shared, signals and `/proc/<pid>/root` for root and uid 1000, `cap_drop: [ALL]`, `pid: host`, the implicit `depends_on`, `container:` refs, restart, stop and `--force-recreate` of the donor, the joiner's fast stop, `shareable`, `/dev/shm`, `ipc: none`/`host`, hostnames, `uts: host`, `cgroup: host`, what `config` catches, the `*_mode` keys) and the answer's own compose file, by 70 cases measured on Compose 2.32.4 and Engine 27.4 (three oracle runs). Scenario 132. |
+| [`ComposeHookClaimKit`](https://github.com/rajatslakhina/compose-hook-claim-kit) | Answers about Compose lifecycle hooks often say hooks run as root by default, that the entrypoint waits for `post_start`, that `pre_stop` runs when the container crashes or on `docker compose kill`, that `post_start` runs again after a crash under `restart: always`, or that a string `command:` with `&&` runs in a shell. Reads 28 kinds of claim (where and as whom a hook runs, `privileged` with root and non-root users, `cap_drop`, `read_only`, environment and `working_dir`, a string command, `$VAR` interpolation, `up -d` waiting, the entrypoint, readiness and `depends_on` dependents, hook order, and which commands run `post_start` and `pre_stop`) and the answer's own compose file, by cases measured on Compose 2.32.4 and Engine 27.4 (five oracle runs); behaviour later Compose releases changed is left unjudged. Scenario 133. |
 ![Architecture](Screenshots/architecture.svg)
 
 ## What it demonstrates
@@ -624,7 +625,7 @@ their `1.0.0` tags — no local checkouts or path overrides needed.
 
 *The capture above is from an earlier run and shows twenty-four scenarios; it is left
 as captured rather than edited, because a doctored total is worse than a dated one.
-The current run is **one hundred and thirty-two scenarios, $0.33232255 metered total**. `architecture.svg`
+The current run is **one hundred and thirty-three scenarios, $0.33393885 metered total**. `architecture.svg`
 is likewise a point-in-time subset. The package table and narrative above are current.*
 
 28. **`ClaimSegmenterKit`** adds the twenty-eighth scenario, and it is the only
@@ -1280,13 +1281,13 @@ is likewise a point-in-time subset. The package table and narrative above are cu
     place scenario 51 hit it. Scenario 51 widened these readings for the
     corpus. Nothing until now widened them for each other.
 
-- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and thirty-two
+- **Build:** `swift build` — clean, zero warnings, resolving all one hundred and thirty-three
   dependencies from their real tagged releases. Build with
   `--scratch-path` outside iCloud if this checkout is inside a synced
   folder: the sync daemon rewrites `.build/checkouts` mtimes mid-build and
   SwiftPM fails with "input file ... was modified during the build".
 - **Run:** `swift run LLMEcosystemDemo` — exercises the real, compiled code
-  of all one hundred and thirty-two packages together; the output above is a genuine capture,
+  of all one hundred and thirty-three packages together; the output above is a genuine capture,
   not a mock-up.
 - **Lint:** `swiftlint lint --strict` — zero violations. (An earlier version
   of this README noted `swiftlint` wasn't installable in the sandbox this
@@ -1297,7 +1298,7 @@ is likewise a point-in-time subset. The package table and narrative above are cu
 
 This repository intentionally has no test target — it's an integration
 demo, not a library with independently testable units. Correctness here
-means "the one hundred and thirty-two real packages compose and run," which the sample output
+means "the one hundred and thirty-three real packages compose and run," which the sample output
 above demonstrates directly rather than through unit assertions.
 
 ## Architecture
@@ -3887,3 +3888,37 @@ MIT © 2026 Rajat S. Lakhina. See [LICENSE](LICENSE).
     running total after scenario 132 is **$0.33232255 across one hundred and thirty-two scenarios**. Output: 2545
     lines (the 2519 recorded for scenario 131 + 25 scenario lines + the pricing row); `diff` against that capture
     shows only additions and the two total lines.
+
+133. **`ComposeHookClaimKit`** adds the hundred-and-thirty-third scenario. Scenario 132 checks what an answer says
+    about sharing namespaces between services; this one checks what it says about a service's `post_start` and
+    `pre_stop` hooks. Measured on Docker Compose 2.32.4 and Engine 27.4 (five oracle runs: each hook and the service's
+    own command wrote its uid, `CapEff`, working directory, environment, whether SIGTERM had arrived and a timestamp
+    into a volume; lifecycle cases counted which of 19 commands ran each hook): a hook runs as the service's `user:`
+    (uid 1000, not root) unless it sets `user: root`; the service's command started while a 4 s hook still ran; `up -d`
+    waited for it; a crash under `restart: always` ran no `post_start` again and no `pre_stop`; `docker compose stop`
+    and `down` ran `pre_stop` before SIGTERM, and a 6 s hook did not shorten a 2 s grace period; a string `command:`
+    ran no shell, and Compose's splitter stopped at the first `&&` and dropped the rest.
+
+    One route (`compose-hook-host`, $0.70/$2.80 per million tokens, priced explicitly), scripted replies, one
+    `LLMSession` per turn, metered by `TokenMeterKit`, one `HookLedger` for the conversation.
+    - The question: an API runs as `user: "1000"` and needs `/data` chowned when it starts and a Consul
+      deregistration before it stops. The answer says hooks run as root by default, that the entrypoint waits until
+      `post_start` has finished, and that `pre_stop` also runs when the container crashes, and its compose file gives
+      the hook `command: chown -R 1000:1000 /data && touch /data/.ready`: **wrong**, 4 claims, 4 wrong (3 statements,
+      1 compose-file problem). `ComposeStopClaimKit`, `ComposeHardeningClaimKit` and `ComposeCommandClaimKit` find no
+      claim, so no second note.
+    - The rewrite (`user: root` on the hook, `["sh", "-c", ...]`, the server starts in parallel, `pre_stop` runs on
+      `stop` and `down` and is skipped on a crash) is **verified**: 4 claims. The neighbours stay quiet on it too.
+    - The follow-up: does the chown run again when `restart: always` brings the API back, and does a slow `pre_stop`
+      eat into the 10 s grace period? The answer says yes to both: **wrong**, 2 claims, 2 wrong. The rewrite (Compose
+      is not involved in an Engine restart; `docker compose start` or a recreate runs `post_start`; the stop signal
+      comes after the hook) is **verified**: 3 claims.
+    - Ledger: 4 reviews, 13 claims, 6 flagged, 0 repeated.
+
+    The cross-kit check (eight siblings: the stop, restart, depends_on, healthcheck, hardening, command, entrypoint
+    and Dockerfile kits) leaves the demo's two corrected answers quiet in every sibling; of the kit's other correct
+    test answers, `ComposeHardeningClaimKit` flags two hook sentences as container claims (open in that kit). The
+    replies are scripted, so the mistakes are planted, not observed. The four turns meter **$0.0016163**, exactly the
+    change in the total. The running total after scenario 133 is **$0.33393885 across one hundred and thirty-three
+    scenarios**. Output: 2575 lines (the 2545 recorded for scenario 132 + 29 scenario lines + the pricing row);
+    `diff` against that capture shows only additions and the two total lines.
